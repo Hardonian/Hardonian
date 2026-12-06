@@ -205,17 +205,34 @@ I also contribute specialized part-time expertise to confidential frontier-AI ev
 
 ## Built With Respect — Upstream Open-Source Credits
 
-Hardonian builds on and respectfully credits these permissively licensed open-source foundations (all SPDX headers and `ATTRIBUTION.md` notices preserved in-repo):
+Auto-aggregated from `ATTRIBUTION.md` across active Hardonian repositories (all SPDX headers and upstream licenses preserved in-repo):
 
-| Upstream Project | License | Used / Referenced For |
-| :--- | :--- | :--- |
-| **Google** `openxla/xla`, `openxla/stablehlo`, `openxla/shardy`, `ChromeDevTools/chrome-devtools-mcp` | Apache-2.0 | PJRT C-ABI, StableHLO/Shardy compiler contracts, and live browser MCP inspection |
-| **Cedar Policy** `cedar-policy/cedar` | Apache-2.0 | Deterministic, formally verifiable recursive authorization policies |
-| **DBOS** `dbos-inc/dbos-transact-ts` | MIT | Postgres-native durable workflow & step checkpointing architecture |
-| **Bytecode Alliance & Extism** `bytecodealliance/wasmtime`, `extism/js-sdk` | Apache-2.0 / BSD-3 | Capability-isolated WASM sandboxing on ARM64 & cloud |
-| **Stripe** `stripe/ai` | MIT | Token-billing meter event schemas and scoped Agent API key MCP patterns |
-| **in-toto & DSSE** `in-toto/attestation`, `secure-systems-lab/dsse` | Apache-2.0 | Cross-runtime (TS ↔ Rust) Statement v1 provenance envelopes |
-| **OpenTelemetry & Promptfoo** `open-telemetry/semantic-conventions`, `promptfoo/promptfoo` | Apache-2.0 / MIT | `gen_ai.*` span schemas and automated anomaly-to-eval regression suites |
-| **Turso & Rig** `tursodatabase/turso`, `0xPlaygrounds/rig` | MIT | Embedded SQLite/Turso benchmark ledgers and Rust agent traits |
-| **Vercel, Microsoft & NVIDIA** `vercel/ai`, `microsoft/playwright`, `NVIDIA-NeMo/Guardrails` | Apache-2.0 / MIT | Streaming primitives, PWA verification, and pre-flight guardrail patterns |
+- **Bytecode Alliance Wasmtime (`bytecodealliance/wasmtime`)** — Apache-2.0: Capability-based WASM isolation model.
+- **Cedar Policy (`cedar-policy/cedar`)** — Apache-2.0: Deterministic policy syntax and WASM authorization model.
+- **Cedar Policy (`cedar-policy/cedar`)** — Apache-2.0: Formal authorization semantics mirrored in `recursion_guard.rs`.
+- **Chrome DevTools MCP (`ChromeDevTools/chrome-devtools-mcp`)** — Apache-2.0: Live browser inspection & debugging protocol.
+- **CocoIndex (`cocoindex-io/cocoindex`)** — Apache-2.0: Incremental content-addressed dataflow caching pattern.
+- **DBOS Transact (`dbos-inc/dbos-transact-ts`)** — MIT: Postgres-native durable workflow & step checkpointing architecture.
+- **DSSE / in-toto Envelope ()** — Apache-2.0: Dead Simple Signing Envelope structure.
+- **ed25519-dalek ()** — BSD-3-Clause: Strict Ed25519 verification semantics.
+- **Extism JS SDK (`extism/js-sdk`)** — BSD-3-Clause: Pure-WASM capability-isolated plugin execution on ARM64/Termux.
+- **Google ADK ()** — Apache-2.0: Clean multi-provider agent boundary patterns.
+- **in-toto Attestation (`in-toto/attestation`)** — Apache-2.0: Statement v1 envelope validation contract.
+- **in-toto Attestation (`in-toto/attestation`)** — Apache-2.0: Statement v1 provenance receipt schema.
+- **Mastra Core ()** — Apache-2.0: TypeScript workflow orchestration concepts.
+- **Noble Ed25519 () & Zod ()** — MIT: Referenced for edge/browser Ed25519 and schema validation parity.
+- **Open Policy Agent (`open-policy-agent/opa`)** — Apache-2.0: Deterministic compliance policy evaluation model.
+- **OpenTelemetry Semantic Conventions (`open-telemetry/semantic-conventions`)** — Apache-2.0: `gen_ai.*` span attribute schema.
+- **OpenXLA PJRT C-ABI (`openxla/xla`)** — Apache-2.0: Forward-compatible `struct_size` and API version negotiation pattern.
+- **OpenXLA Shardy (`openxla/shardy`)** — Apache-2.0: Mesh axis and tensor sharding representation concepts.
+- **OpenXLA StableHLO (`openxla/stablehlo`)** — Apache-2.0: Portable ML graph serialization contract.
+- **Prisma (`prisma/prisma`)** — Apache-2.0: WASM/driverAdapter database schema conventions.
+- **Promptfoo ()** — MIT: Automated LLM eval, latency assertion, and regression suite format.
+- **RFC 8785 JCS (`cyberphone/json-canonicalization`)** — Apache-2.0: Deterministic cross-language JSON canonicalization.
+- **Rig ()** — MIT: Typed Rust agent & tool-calling trait patterns.
+- **Stripe AI & MCP (`stripe/ai`)** — MIT: Token-billing meter event schema and scoped Agent API key MCP integration.
+- **Trigger.dev (`triggerdotdev/trigger.dev`)** — Apache-2.0: Durable background job & idempotency patterns.
+- **Turso ()** — MIT: Rust-native SQLite-compatible embedded database & edge CDC model.
+- **Typst (`typst/typst`)** — Apache-2.0: High-speed Rust-based PDF typesetting engine for compliance passports.
+- **Umami (`umami-software/umami`)** — MIT: Privacy-first storefront UTM & CRO analytics event schema.
 <!-- HARDONIAN-OSS-CREDITS:END -->
