@@ -199,3 +199,23 @@ I also contribute specialized part-time expertise to confidential frontier-AI ev
 <sub><strong>Hardonia</strong> · Local Compute · Deterministic Control · Kernel Isolation · Verifiable Outcomes</sub>
 
 </div>
+
+<!-- HARDONIAN-OSS-CREDITS:START -->
+---
+
+## Built With Respect — Upstream Open-Source Credits
+
+Hardonian builds on and respectfully credits these permissively licensed open-source foundations (all SPDX headers and `ATTRIBUTION.md` notices preserved in-repo):
+
+| Upstream Project | License | Used / Referenced For |
+| :--- | :--- | :--- |
+| **Google** `openxla/xla`, `openxla/stablehlo`, `openxla/shardy`, `ChromeDevTools/chrome-devtools-mcp` | Apache-2.0 | PJRT C-ABI, StableHLO/Shardy compiler contracts, and live browser MCP inspection |
+| **Cedar Policy** `cedar-policy/cedar` | Apache-2.0 | Deterministic, formally verifiable recursive authorization policies |
+| **DBOS** `dbos-inc/dbos-transact-ts` | MIT | Postgres-native durable workflow & step checkpointing architecture |
+| **Bytecode Alliance & Extism** `bytecodealliance/wasmtime`, `extism/js-sdk` | Apache-2.0 / BSD-3 | Capability-isolated WASM sandboxing on ARM64 & cloud |
+| **Stripe** `stripe/ai` | MIT | Token-billing meter event schemas and scoped Agent API key MCP patterns |
+| **in-toto & DSSE** `in-toto/attestation`, `secure-systems-lab/dsse` | Apache-2.0 | Cross-runtime (TS ↔ Rust) Statement v1 provenance envelopes |
+| **OpenTelemetry & Promptfoo** `open-telemetry/semantic-conventions`, `promptfoo/promptfoo` | Apache-2.0 / MIT | `gen_ai.*` span schemas and automated anomaly-to-eval regression suites |
+| **Turso & Rig** `tursodatabase/turso`, `0xPlaygrounds/rig` | MIT | Embedded SQLite/Turso benchmark ledgers and Rust agent traits |
+| **Vercel, Microsoft & NVIDIA** `vercel/ai`, `microsoft/playwright`, `NVIDIA-NeMo/Guardrails` | Apache-2.0 / MIT | Streaming primitives, PWA verification, and pre-flight guardrail patterns |
+<!-- HARDONIAN-OSS-CREDITS:END -->
