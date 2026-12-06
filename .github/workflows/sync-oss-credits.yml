@@ -1,15 +1,19 @@
 name: Sync Upstream OSS Credits
 on:
   schedule:
-    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+    - cron: '0 6 * * 1'
   workflow_dispatch:
 permissions:
   contents: write
+  pull-requests: write
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -17,12 +21,26 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/sync-oss-credits.mjs
-      - name: Commit updated credits if changed
+      - name: Commit and push (with PR fallback)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if ! git diff --quiet README.md; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md
-            git commit -m "docs(profile): auto-sync upstream OSS credits"
-            git push
+          if git diff --quiet README.md; then
+            echo "[INFO] README.md unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "docs(profile): auto-sync upstream OSS credits"
+          if git pull --rebase origin main && git push origin HEAD:main; then
+            echo "[OK] Pushed directly to main."
+          else
+            BRANCH="bot/sync-oss-credits-$(date +%Y%m%d)"
+            git checkout -b "$BRANCH"
+            git push -f origin "$BRANCH"
+            gh pr create --base main --head "$BRANCH" \
+              --title "docs(profile): auto-sync upstream OSS credits" \
+              --body "Automated non-destructive OSS credits update from fleet ATTRIBUTION.md files." || true
+            echo "[FALLBACK] Opened PR from ${BRANCH} because direct push to main was blocked."
           fi
