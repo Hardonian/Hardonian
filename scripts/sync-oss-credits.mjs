@@ -14,6 +14,8 @@ const REPOS = [
   'nlu-mobile-masterclass',
   'compliance-passport-engine',
   'hardonia-futureos-intel',
+  'hardonian-core',
+  'hardonian-forge',
 ];
 
 const START = '<!-- HARDONIAN-OSS-CREDITS:START -->';
