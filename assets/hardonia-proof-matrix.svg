@@ -24,7 +24,7 @@
   <rect x="1.5" y="1.5" width="957" height="297" rx="18.5" fill="none" stroke="#334155" stroke-width="2"/>
   <g transform="translate(32, 46)">
     <text x="0" y="0" class="mono" fill="#ffffff" font-size="14" font-weight="800" letter-spacing="1.5">CANONICAL PROOF MATRIX // MANIFEST-VERIFIED</text>
-    <text x="896" y="0" class="mono" fill="#6ee7b7" font-size="13" font-weight="700" text-anchor="end">VERIFIED: 2026-11-14 · SLA: 90D</text>
+    <text x="896" y="0" class="mono" fill="#6ee7b7" font-size="13" font-weight="700" text-anchor="end">VERIFIED: 2026-12-21 · SLA: 90D</text>
   </g>
   <g transform="translate(32, 82)">
     <rect width="212" height="174" rx="12" fill="url(#card-grad)" stroke="#2dd4bf" stroke-width="2"/>
