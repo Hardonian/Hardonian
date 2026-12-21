@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img" aria-labelledby="title-light desc-light">
+  <title id="title-light">Hardonia Deterministic Boundary Stack</title>
+  <desc id="desc-light">Closed-loop production AI boundary stack spanning Observe (TokenGoblin), Control (ReadyLayer), Operate (XLAxiom and kernel isolation), Prove (UNIFORM and Lean 4), and Reconcile (Settler).</desc>
+  <defs>
+    <style>
+      .sans { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace; }
+      .pulse-line {
+        stroke-dasharray: 6 8;
+        animation: flow 2.4s linear infinite;
+      }
+      @keyframes flow {
+        to { stroke-dashoffset: -56; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-line { animation: none; }
+      }
+    </style>
+    <linearGradient id="bg-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="card-bg-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="bus-grad-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="28%" stop-color="#0369a1"/>
+      <stop offset="55%" stop-color="#4338ca"/>
+      <stop offset="78%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <pattern id="grid-light" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#cbd5e1" stroke-width="0.75" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="380" rx="18" fill="url(#bg-light)"/>
+  <rect width="960" height="380" rx="18" fill="url(#grid-light)"/>
+  <rect x="1" y="1" width="958" height="378" rx="17" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <g transform="translate(40, 38)">
+    <circle cx="5" cy="-4.5" r="4" fill="#0369a1"/>
+    <text x="18" y="0" class="mono" fill="#0369a1" font-size="12" font-weight="700" letter-spacing="2.2">HARDONIAN // DETERMINISTIC AI BOUNDARY STACK</text>
+  </g>
+  <g transform="translate(650, 18)">
+    <rect width="270" height="32" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25"/>
+    <text x="135" y="20.5" class="mono" fill="#334155" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.1">OBSERVE → RECONCILE · PUBLIC PROOF</text>
+  </g>
+
+  <!-- Title & Thesis -->
+  <text x="39" y="100" class="sans" fill="#0f172a" font-size="50" font-weight="800" letter-spacing="-1.6">HARDONIA</text>
+  <text x="40" y="132" class="sans" fill="#334155" font-size="16.5" font-weight="500">Deterministic control planes, compiler &amp; kernel boundaries, and formal proof around foundation models.</text>
+
+  <!-- Horizontal Signal Bus -->
+  <line x1="120" y1="222" x2="840" y2="222" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+  <line x1="120" y1="222" x2="840" y2="222" stroke="url(#bus-grad-light)" stroke-width="2.5" stroke-linecap="round" class="pulse-line"/>
+
+  <!-- Directional Chevrons in 18px Card Gaps -->
+  <g fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 207 216 L 213 222 L 207 228" stroke="#0f766e"/>
+    <path d="M 387 216 L 393 222 L 387 228" stroke="#0369a1"/>
+    <path d="M 567 216 L 573 222 L 567 228" stroke="#4338ca"/>
+    <path d="M 747 216 L 753 222 L 747 228" stroke="#6d28d9"/>
+  </g>
+
+  <!-- 01 · OBSERVE -->
+  <g transform="translate(39, 166)">
+    <rect width="162" height="112" rx="12" fill="url(#card-bg-light)" stroke="#0f766e" stroke-width="1.75"/>
+    <text x="81" y="25" class="mono" fill="#0f766e" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing="0.8">01 · OBSERVE</text>
+    <text x="81" y="48" class="sans" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Spend &amp; Telemetry</text>
+    <rect x="18" y="61" width="126" height="24" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1" stroke-opacity="0.45"/>
+    <text x="81" y="77.5" class="mono" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">TokenGoblin</text>
+    <text x="81" y="100" class="mono" fill="#475569" font-size="10.5" font-weight="600" text-anchor="middle">Go · TokPulse</text>
+  </g>
+
+  <!-- 02 · CONTROL -->
+  <g transform="translate(219, 166)">
+    <rect width="162" height="112" rx="12" fill="url(#card-bg-light)" stroke="#0369a1" stroke-width="1.75"/>
+    <text x="81" y="25" class="mono" fill="#0369a1" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing="0.8">02 · CONTROL</text>
+    <text x="81" y="48" class="sans" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Policy &amp; MCP Gate</text>
+    <rect x="18" y="61" width="126" height="24" rx="6" fill="#f0f9ff" stroke="#0369a1" stroke-width="1" stroke-opacity="0.45"/>
+    <text x="81" y="77.5" class="mono" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">ReadyLayer</text>
+    <text x="81" y="100" class="mono" fill="#475569" font-size="10.5" font-weight="600" text-anchor="middle">TS · Capability Auth</text>
+  </g>
+
+  <!-- 03 · OPERATE -->
+  <g transform="translate(399, 166)">
+    <rect width="162" height="112" rx="12" fill="url(#card-bg-light)" stroke="#4338ca" stroke-width="1.75"/>
+    <text x="81" y="25" class="mono" fill="#4338ca" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing="0.8">03 · OPERATE</text>
+    <text x="81" y="48" class="sans" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Compilers &amp; Kernels</text>
+    <rect x="18" y="61" width="126" height="24" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1" stroke-opacity="0.45"/>
+    <text x="81" y="77.5" class="mono" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">XLAxiom</text>
+    <text x="81" y="100" class="mono" fill="#475569" font-size="10.5" font-weight="600" text-anchor="middle">PJRT · RLS · eBPF</text>
+  </g>
+
+  <!-- 04 · PROVE -->
+  <g transform="translate(579, 166)">
+    <rect width="162" height="112" rx="12" fill="url(#card-bg-light)" stroke="#6d28d9" stroke-width="1.75"/>
+    <text x="81" y="25" class="mono" fill="#6d28d9" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing="0.8">04 · PROVE</text>
+    <text x="81" y="48" class="sans" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Formal Certificates</text>
+    <rect x="18" y="61" width="126" height="24" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1" stroke-opacity="0.45"/>
+    <text x="81" y="77.5" class="mono" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">UNIFORM</text>
+    <text x="81" y="100" class="mono" fill="#475569" font-size="10.5" font-weight="600" text-anchor="middle">Lean 4.36 · veridag</text>
+  </g>
+
+  <!-- 05 · RECONCILE -->
+  <g transform="translate(759, 166)">
+    <rect width="162" height="112" rx="12" fill="url(#card-bg-light)" stroke="#047857" stroke-width="1.75"/>
+    <text x="81" y="25" class="mono" fill="#047857" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing="0.8">05 · RECONCILE</text>
+    <text x="81" y="48" class="sans" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Audit &amp; Ledger</text>
+    <rect x="18" y="61" width="126" height="24" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1" stroke-opacity="0.45"/>
+    <text x="81" y="77.5" class="mono" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">Settler</text>
+    <text x="81" y="100" class="mono" fill="#475569" font-size="10.5" font-weight="600" text-anchor="middle">FORCE RLS · SHA-256</text>
+  </g>
+
+  <!-- Closed-Loop Feedback Bus -->
+  <path d="M 840 278 L 840 334 L 120 334 L 120 282" fill="none" stroke="#94a3b8" stroke-width="1.75" stroke-dasharray="5 5"/>
+  <path d="M 115 289 L 120 281 L 125 289" fill="none" stroke="#0f766e" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="250" y="320" width="460" height="28" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25"/>
+  <text x="480" y="338" class="mono" fill="#334155" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.1">REPLAYABLE AUDIT LOOP · POLICY, QUOTA &amp; PROOF FEEDBACK</text>
+</svg>
