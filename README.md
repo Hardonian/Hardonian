@@ -32,11 +32,12 @@
 
 ## Start here
 
-| Lane | Direct Entry Points |
+Two audience entry points, each tied to a dated, verified artifact:
+
+| If you are… | Start with |
 | :--- | :--- |
-| **AI Infra, Compilers & FinOps** | **[XLAxiom](https://github.com/Hardonian/XLAxiom)** ([`v3.3.0`](https://github.com/Hardonian/XLAxiom/releases/tag/v3.3.0) · [PyPI `3.2.0`](https://pypi.org/project/xlaxiom/)) · **[TokenGoblin](https://github.com/Hardonian/TokenGoblin)** · **[TokPulse](https://github.com/Hardonian/TokPulse)** |
-| **Formal Verification & Exact Game Theory** | **[UNIFORM](https://github.com/Hardonian/UNIFORM)** (Lean 4.36.0 zero-axiom certificates · [Dec 2026 paper](https://hexagonmath.org/2612.01161v1)) · **[GRAPH-Lab](https://github.com/Hardonian/GRAPH-Lab)** ([`v0.1.0`](https://github.com/Hardonian/GRAPH-Lab/releases/tag/v0.1.0)) |
-| **Multi-Tenant Security & Agent Governance** | **[ReadyLayer](https://github.com/Hardonian/ReadyLayer)** · **[Settler](https://github.com/Hardonian/Settler)** ([`v1.6.0`](https://github.com/Hardonian/Settler/releases/tag/v1.6.0) release) |
+| **Enterprise AI / Staff-SA** | **[AgentAxiom](https://github.com/Hardonian/AgentAxiom)** — offline, credential-free agent contract checks (pass + tampered fail-closed proof). Verified: [contracts CI, 2026-12-06](https://github.com/Hardonian/AgentAxiom/actions/runs/47602857614) · [PyPI `1.0.0`](https://pypi.org/project/agentaxiom/). **[XLAxiom](https://github.com/Hardonian/XLAxiom)** — hybrid Rust/Python compiler verification, PJRT ABI checks and proof-carrying receipts. Verified: [`v3.3.0` release, 2026-12-10](https://github.com/Hardonian/XLAxiom/releases/tag/v3.3.0). |
+| **Formal Methods / Research** | **[UNIFORM](https://github.com/Hardonian/UNIFORM)** — Lean 4.36.0 exact-rational regret certificates with explicit claim limits. Verified: [CI run, 2026-12-20](https://github.com/Hardonian/UNIFORM/actions/runs/50665395488) · [Dec 2026 paper](https://hexagonmath.org/2612.01161v1). **[XLAxiom](https://github.com/Hardonian/XLAxiom)** — compiler/numerical-fidelity **tooling** for the research workflow (not a Lean theorem or proof assistant). Verified: [`v3.3.0` release, 2026-12-10](https://github.com/Hardonian/XLAxiom/releases/tag/v3.3.0). |
 
 ---
 
