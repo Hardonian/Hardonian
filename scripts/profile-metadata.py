@@ -55,8 +55,8 @@ def validate_manifest(
         raise MetadataError(
             f"project evidence is stale: {verified_on.isoformat()} exceeds {max_age_days} days"
         )
-    if len(projects) != 4:
-        raise MetadataError("the profile must contain exactly four canonical projects")
+    if not (4 <= len(projects) <= 6):
+        raise MetadataError("the profile must contain between four and six canonical projects")
 
     required = {
         "name",
@@ -141,13 +141,26 @@ def _short_artifact_path(url: str) -> str:
 def render_svg(manifest: dict) -> str:
     verified_on = escape(str(manifest["verified_on"]))
     max_age = int(manifest["max_age_days"])
-    accents = ["#5eead4", "#7dd3fc", "#c4b5fd", "#6ee7b7"]
-    borders = ["#2dd4bf", "#38bdf8", "#a78bfa", "#34d399"]
+    accents = ["#5eead4", "#7dd3fc", "#c4b5fd", "#6ee7b7", "#a5b4fc", "#f9a8d4"]
+    borders = ["#2dd4bf", "#38bdf8", "#a78bfa", "#34d399", "#818cf8", "#f472b6"]
+    projects = manifest["projects"]
+    use_two_rows = len(projects) > 4
+    cols = 3 if use_two_rows else 4
+    card_w = 288 if use_two_rows else 212
+    card_h = 152 if use_two_rows else 174
+    gap_x = 16
+    gap_y = 18
+    height = 436 if use_two_rows else 300
+    badge_w = card_w - 36
+    badge_y = 98 if use_two_rows else 112
     cards: list[str] = []
-    for idx, project in enumerate(manifest["projects"]):
+    for idx, project in enumerate(projects):
         accent = accents[idx % len(accents)]
         border = borders[idx % len(borders)]
-        x = 32 + idx * 228
+        col = idx % cols
+        row = idx // cols
+        x = 32 + col * (card_w + gap_x)
+        y = 82 + row * (card_h + gap_y)
         idx_str = f"0{idx + 1}"
         role = escape(project["role"].upper())
         name = escape(project["name"])
@@ -157,19 +170,19 @@ def render_svg(manifest: dict) -> str:
             maturity = f"{maturity} · {escape(project['release_tag'])}"
         workflow = escape(project["ci_workflow"])
         cards.append(
-            f"""  <g transform="translate({x}, 82)">
-    <rect width="212" height="174" rx="12" fill="url(#card-grad)" stroke="{border}" stroke-width="2"/>
+            f"""  <g transform="translate({x}, {y})">
+    <rect width="{card_w}" height="{card_h}" rx="12" fill="url(#card-grad)" stroke="{border}" stroke-width="2"/>
     <text x="18" y="30" class="mono" fill="{accent}" font-size="12.5" font-weight="800" letter-spacing="1">{idx_str} · {role}</text>
-    <text x="18" y="62" class="sans" fill="#ffffff" font-size="21" font-weight="800">{name}</text>
-    <text x="18" y="88" class="mono" fill="#e2e8f0" font-size="13" font-weight="600">{lang} · {maturity}</text>
-    <rect x="18" y="112" width="176" height="40" rx="8" fill="#06281e" stroke="#34d399" stroke-width="1.5"/>
-    <circle cx="34" cy="132" r="4.5" fill="#34d399"/>
-    <text x="46" y="137" class="mono" fill="#ffffff" font-size="12.5" font-weight="700">{workflow}</text>
+    <text x="18" y="60" class="sans" fill="#ffffff" font-size="20" font-weight="800">{name}</text>
+    <text x="18" y="84" class="mono" fill="#e2e8f0" font-size="12.5" font-weight="600">{lang} · {maturity}</text>
+    <rect x="18" y="{badge_y}" width="{badge_w}" height="38" rx="8" fill="#06281e" stroke="#34d399" stroke-width="1.5"/>
+    <circle cx="34" cy="{badge_y + 19}" r="4.5" fill="#34d399"/>
+    <text x="46" y="{badge_y + 24}" class="mono" fill="#ffffff" font-size="12" font-weight="700">{workflow}</text>
   </g>"""
         )
 
     cards_xml = "\n".join(cards)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="proof-title proof-desc">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{height}" viewBox="0 0 960 {height}" role="img" aria-labelledby="proof-title proof-desc">
   <title id="proof-title">Hardonia Canonical Proof Scorecard — CI-Verified Evidence Matrix</title>
   <desc id="proof-desc">Auto-generated telemetry scorecard from profile-projects.json verifying repository existence, CI workflows, architecture specifications, and public proof artifacts.</desc>
   <defs>
@@ -190,9 +203,9 @@ def render_svg(manifest: dict) -> str:
       <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="0.8" stroke-opacity="0.5"/>
     </pattern>
   </defs>
-  <rect width="960" height="300" rx="20" fill="url(#bg-grad)"/>
-  <rect width="960" height="300" rx="20" fill="url(#minor-grid)"/>
-  <rect x="1.5" y="1.5" width="957" height="297" rx="18.5" fill="none" stroke="#334155" stroke-width="2"/>
+  <rect width="960" height="{height}" rx="20" fill="url(#bg-grad)"/>
+  <rect width="960" height="{height}" rx="20" fill="url(#minor-grid)"/>
+  <rect x="1.5" y="1.5" width="957" height="{height - 3}" rx="18.5" fill="none" stroke="#334155" stroke-width="2"/>
   <g transform="translate(32, 46)">
     <text x="0" y="0" class="mono" fill="#ffffff" font-size="14" font-weight="800" letter-spacing="1.5">CANONICAL PROOF MATRIX // MANIFEST-VERIFIED</text>
     <text x="896" y="0" class="mono" fill="#6ee7b7" font-size="13" font-weight="700" text-anchor="end">VERIFIED: {verified_on} · SLA: {max_age}D</text>

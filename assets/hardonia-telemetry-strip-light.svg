@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="136" viewBox="0 0 960 136" role="img" aria-labelledby="ts-title-light ts-desc-light">
+  <title id="ts-title-light">Hardonia Live Verification Telemetry</title>
+  <desc id="ts-desc-light">CI-generated verification strip tracking Lean 4.36.0 formal proofs, OpenXLA and PJRT compiler releases, Settler FORCE RLS isolation, and pinned repository CI status.</desc>
+  <defs>
+    <style>
+      .sans { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace; }
+      .pulse-dot { animation: blink 2.8s ease-in-out infinite; }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) { .pulse-dot { animation: none; } }
+    </style>
+    <linearGradient id="tbg-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="tcard-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <pattern id="tgrid-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#cbd5e1" stroke-width="0.65" stroke-opacity="0.4"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="136" rx="14" fill="url(#tbg-light)"/>
+  <rect width="960" height="136" rx="14" fill="url(#tgrid-light)"/>
+  <rect x="1" y="1" width="958" height="134" rx="13" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Top Telemetry Header -->
+  <g transform="translate(26, 27)">
+    <circle cx="4" cy="-4" r="4" fill="#b45309" class="pulse-dot"/>
+    <text x="16" y="0" class="mono" fill="#0f172a" font-size="11.5" font-weight="800" letter-spacing="1.6">HARDONIA // LIVE VERIFIED PROOF &amp; CI TELEMETRY</text>
+  </g>
+  <g transform="translate(656, 11)">
+    <rect width="280" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+    <circle cx="14" cy="12" r="3.5" fill="#b45309"/>
+    <text x="147" y="15.8" class="mono" fill="#334155" font-size="10.2" font-weight="700" text-anchor="middle" letter-spacing="0.6">PINNED CI 5/6 PASSING · 2026-12-26 UTC</text>
+  </g>
+
+  <g transform="translate(24, 48)">
+    <rect width="216" height="72" rx="10" fill="url(#tcard-light)" stroke="#6d28d9" stroke-width="1.5" stroke-opacity="0.85"/>
+    <text x="13" y="21" class="mono" fill="#6d28d9" font-size="10" font-weight="700" letter-spacing="0.7">FORMAL PROOF · UNIFORM</text>
+    <text x="13" y="43" class="sans" fill="#0f172a" font-size="13.8" font-weight="800">Lean 4.36.0 · 0 sorry</text>
+    <text x="13" y="61" class="mono" fill="#475569" font-size="9.6" font-weight="600">Cardozo 2612.27766v1 · 1,052 thms</text>
+  </g>
+  <g transform="translate(256, 48)">
+    <rect width="216" height="72" rx="10" fill="url(#tcard-light)" stroke="#4338ca" stroke-width="1.5" stroke-opacity="0.85"/>
+    <text x="13" y="21" class="mono" fill="#4338ca" font-size="10" font-weight="700" letter-spacing="0.7">COMPILERS · XLA / NPU</text>
+    <text x="13" y="43" class="sans" fill="#0f172a" font-size="13.8" font-weight="800">XLAxiom v3.3 · PJRT v0.2</text>
+    <text x="13" y="61" class="mono" fill="#475569" font-size="9.6" font-weight="600">PyPI 3.2.0 · Miri clean · 0-ULP</text>
+  </g>
+  <g transform="translate(488, 48)">
+    <rect width="216" height="72" rx="10" fill="url(#tcard-light)" stroke="#047857" stroke-width="1.5" stroke-opacity="0.85"/>
+    <text x="13" y="21" class="mono" fill="#047857" font-size="10" font-weight="700" letter-spacing="0.7">TENANT ISOLATION · LIVE</text>
+    <text x="13" y="43" class="sans" fill="#0f172a" font-size="13.8" font-weight="800">Settler.dev · FORCE RLS</text>
+    <text x="13" y="61" class="mono" fill="#475569" font-size="9.6" font-weight="600">v1.6.0 (v1.8 tag) · 20+ CI gates</text>
+  </g>
+  <g transform="translate(720, 48)">
+    <rect width="216" height="72" rx="10" fill="url(#tcard-light)" stroke="#0369a1" stroke-width="1.5" stroke-opacity="0.85"/>
+    <text x="13" y="21" class="mono" fill="#0369a1" font-size="10" font-weight="700" letter-spacing="0.7">CONTROL PLANE · GATEWAYS</text>
+    <text x="13" y="43" class="sans" fill="#0f172a" font-size="13.8" font-weight="800">ReadyLayer · TokenGoblin</text>
+    <text x="13" y="61" class="mono" fill="#475569" font-size="9.6" font-weight="600">MCP SHA-256 · &lt; 1 ms Go stream</text>
+  </g>
+</svg>

@@ -1,55 +1,81 @@
 {
-  "verified_on": "2026-12-21",
+  "verified_on": "2026-12-26",
   "max_age_days": 90,
   "projects": [
-    {
-      "name": "TokenGoblin",
-      "role": "Measure",
-      "maturity": "beta",
-      "language": "Go",
-      "problem": "LLM workloads need cost, usage, and routing data before teams can control inference spend.",
-      "proof": "Public ingestion benchmarks, cost and routing tests, and a repository-level CI workflow.",
-      "repository": "https://github.com/Hardonian/TokenGoblin",
-      "documentation": "https://github.com/Hardonian/TokenGoblin/blob/main/docs/ARCHITECTURE_AND_SPEC.md",
-      "evidence": "https://github.com/Hardonian/TokenGoblin/blob/main/internal/ingestion/benchmark_test.go",
-      "ci_workflow": "ci.yml"
-    },
-    {
-      "name": "ReadyLayer",
-      "role": "Govern",
-      "maturity": "beta",
-      "language": "TypeScript",
-      "problem": "AI-assisted delivery needs policy, review, and evidence before generated changes reach production.",
-      "proof": "Public policy contracts, evidence export documentation, test suites, and CI quality gates.",
-      "repository": "https://github.com/Hardonian/ReadyLayer",
-      "documentation": "https://github.com/Hardonian/ReadyLayer/blob/main/docs/runner/ARCHITECTURE.md",
-      "evidence": "https://github.com/Hardonian/ReadyLayer/blob/main/docs/EVIDENCE.md",
-      "ci_workflow": "security-gates.yml"
-    },
-    {
-      "name": "veridag",
-      "role": "Prove",
-      "maturity": "research",
-      "language": "Rust",
-      "problem": "Distributed execution needs explicit ordering, capability security, and cross-language conformance.",
-      "proof": "A public protocol specification, Quint formal models, test vectors, and dedicated conformance workflows.",
-      "repository": "https://github.com/Hardonian/veridag",
-      "documentation": "https://github.com/Hardonian/veridag/blob/main/docs/architecture.md",
-      "evidence": "https://github.com/Hardonian/veridag/blob/main/formal/README.md",
-      "ci_workflow": "formal.yml"
-    },
     {
       "name": "Settler",
       "role": "Reconcile",
       "maturity": "stable",
       "release_tag": "v1.6.0",
       "language": "TypeScript",
-      "problem": "Payment, banking, and operational records diverge unless matching and evidence rules are explicit.",
-      "proof": "Multi-tenant reconciliation engine v1.8.0 (tagged), 20+ CI gates, and a public benchmark suite; v1.6.0 is the latest published GitHub release.",
+      "problem": "Multi-tenant financial and operational records leak or diverge without database-enforced isolation and deterministic matching.",
+      "proof": "Live Settler.dev, PostgreSQL FORCE RLS isolation, 20+ CI gates, and reconciliation benchmarks (v1.8.0 tag; v1.6.0 published release).",
       "repository": "https://github.com/Hardonian/Settler",
       "documentation": "https://github.com/Hardonian/Settler/blob/main/docs/ARCHITECTURE.md",
       "evidence": "https://github.com/Hardonian/Settler/blob/main/benchmarks/reconciliationBenchmark.ts",
       "ci_workflow": "security.yml"
+    },
+    {
+      "name": "UNIFORM",
+      "role": "Prove",
+      "maturity": "research",
+      "language": "Lean 4 / Python",
+      "problem": "Finite n-player absorbing and quitting game equilibrium claims require kernel-checked formal proofs, not informal grids.",
+      "proof": "Closed Cardozo (arXiv:2612.27766v1) in Lean 4.36.0 (1,052 non-frontier theorems, 0 sorry, standard axioms) plus exact Fraction/SMT.",
+      "repository": "https://github.com/Hardonian/UNIFORM",
+      "documentation": "https://github.com/Hardonian/UNIFORM/blob/main/docs/ARCHITECTURE.md",
+      "evidence": "https://github.com/Hardonian/UNIFORM/blob/main/lean/Uniform/CardozoAbsorbing2026.lean",
+      "ci_workflow": "ci.yml"
+    },
+    {
+      "name": "XLAxiom",
+      "role": "Verify",
+      "maturity": "stable",
+      "release_tag": "v3.3.0",
+      "language": "Rust / Python",
+      "problem": "Silent ML compiler and FP8/subnormal numerical regressions evade standard assert_allclose checks.",
+      "proof": "6-crate zero-dep Rust 0-ULP e-graph verifier, FP8 interval abstract interpreter, interactive HTML diff reports, and PyPI package.",
+      "repository": "https://github.com/Hardonian/XLAxiom",
+      "documentation": "https://github.com/Hardonian/XLAxiom/blob/main/docs/architecture/overview.md",
+      "evidence": "https://github.com/Hardonian/XLAxiom/blob/main/docs/assets/report-sample-checkpoint.html",
+      "ci_workflow": "ci.yml"
+    },
+    {
+      "name": "pjrt-xdna2-rs",
+      "role": "Compile",
+      "maturity": "beta",
+      "release_tag": "v0.2.0",
+      "language": "Rust (no_std)",
+      "problem": "Edge NPU accelerators need memory-safe OpenXLA PJRT plugins and verifiable SRAM tiling without C++ UB.",
+      "proof": "Miri-verified PJRT v0.56 C-ABI plugin, 6-pass StableHLO-to-MLIR-AIE compiler, #![no_std] XDNA 2 SRAM kernel, Ed25519 receipts.",
+      "repository": "https://github.com/Hardonian/pjrt-xdna2-rs",
+      "documentation": "https://github.com/Hardonian/pjrt-xdna2-rs/blob/main/README.md",
+      "evidence": "https://github.com/Hardonian/pjrt-xdna2-rs/blob/main/crates/pjrt-xdna2-plugin/tests/pjrt_e2e.rs",
+      "ci_workflow": "assurance-checks.yml"
+    },
+    {
+      "name": "ReadyLayer",
+      "role": "Govern",
+      "maturity": "beta",
+      "language": "TypeScript",
+      "problem": "AI-assisted delivery needs out-of-band policy, capability authorization, and evidence before changes reach production.",
+      "proof": "Live ready-layer.vercel.app, MCP single-use SHA-256 capability contracts, evidence export specs, and security CI gates.",
+      "repository": "https://github.com/Hardonian/ReadyLayer",
+      "documentation": "https://github.com/Hardonian/ReadyLayer/blob/main/docs/runner/ARCHITECTURE.md",
+      "evidence": "https://github.com/Hardonian/ReadyLayer/blob/main/docs/EVIDENCE.md",
+      "ci_workflow": "security-gates.yml"
+    },
+    {
+      "name": "TokenGoblin",
+      "role": "Observe",
+      "maturity": "beta",
+      "language": "Go",
+      "problem": "LLM workloads burn spend and tail latency without sub-millisecond stream accounting and hard circuit breakers.",
+      "proof": "Public Go ingestion benchmarks (< 1 ms), per-tenant spend circuit breakers, fallback routing tests, and green CI.",
+      "repository": "https://github.com/Hardonian/TokenGoblin",
+      "documentation": "https://github.com/Hardonian/TokenGoblin/blob/main/docs/ARCHITECTURE_AND_SPEC.md",
+      "evidence": "https://github.com/Hardonian/TokenGoblin/blob/main/internal/ingestion/benchmark_test.go",
+      "ci_workflow": "ci.yml"
     }
   ]
 }

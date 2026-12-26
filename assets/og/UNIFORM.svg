@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="UNIFORM">
+  <defs>
+    <style>
+      .sans { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+      .mono { font-family: Consolas, 'Cascadia Mono', 'SFMono-Regular', Menlo, monospace; }
+    </style>
+    <linearGradient id="og-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060a12"/>
+      <stop offset="55%" stop-color="#0d1422"/>
+      <stop offset="100%" stop-color="#070c16"/>
+    </linearGradient>
+    <radialGradient id="og-glow" cx="84%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#060a12" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="og-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" stroke-opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#og-bg)"/>
+  <rect width="1280" height="640" fill="url(#og-glow)"/>
+  <rect width="1280" height="640" fill="url(#og-grid)"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#c084fc"/>
+  <rect x="20" y="20" width="1240" height="600" rx="22" fill="none" stroke="#263348" stroke-width="2"/>
+
+  <!-- Eyebrow -->
+  <g transform="translate(72, 92)">
+    <circle cx="8" cy="-6" r="6" fill="#c084fc"/>
+    <text x="28" y="0" class="mono" fill="#d8b4fe" font-size="17" font-weight="800" letter-spacing="2.4">04 · PROVE // LEAN 4.36.0 &amp; EXACT ARITHMETIC</text>
+  </g>
+
+  <!-- Corner Mark -->
+  <g transform="translate(1062, 62)">
+    <rect width="146" height="44" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.6"/>
+    <text x="73" y="29" class="mono" fill="#f8fafc" font-size="18" font-weight="800" text-anchor="middle" letter-spacing="1.6">H&gt;_ LAB</text>
+  </g>
+
+  <!-- Main Title -->
+  <text x="70" y="200" class="sans" fill="#f8fafc" font-size="78" font-weight="800" letter-spacing="-2.4">UNIFORM</text>
+
+  <!-- Subtitle -->
+  <text x="72" y="268" class="sans" fill="#cbd5e1" font-size="25" font-weight="500">Machine-checked formalization of Cardozo (arXiv:2612.27766v1):</text>
+  <text x="72" y="306" class="sans" fill="#cbd5e1" font-size="25" font-weight="500">uniform equilibrium in finite n-player absorbing &amp; quitting</text>
+  <text x="72" y="344" class="sans" fill="#cbd5e1" font-size="25" font-weight="500">games.</text>
+
+  <!-- Metrics -->
+  <g transform="translate(72, 418)">
+    <rect width="360" height="114" rx="14" fill="#1e1333" stroke="#c084fc" stroke-width="1.8" stroke-opacity="0.75"/>
+    <text x="24" y="42" class="mono" fill="#d8b4fe" font-size="14" font-weight="800" letter-spacing="1.6">CARDOZO PROOF</text>
+    <text x="24" y="84" class="sans" fill="#f8fafc" font-size="23" font-weight="800">19 modules · 30,835 LOC</text>
+  </g>
+  <g transform="translate(456, 418)">
+    <rect width="360" height="114" rx="14" fill="#1e1333" stroke="#c084fc" stroke-width="1.8" stroke-opacity="0.75"/>
+    <text x="24" y="42" class="mono" fill="#d8b4fe" font-size="14" font-weight="800" letter-spacing="1.6">VERIFIED SCOPE</text>
+    <text x="24" y="84" class="sans" fill="#f8fafc" font-size="23" font-weight="800">572 Cardozo · 0 sorry</text>
+  </g>
+  <g transform="translate(840, 418)">
+    <rect width="360" height="114" rx="14" fill="#1e1333" stroke="#c084fc" stroke-width="1.8" stroke-opacity="0.75"/>
+    <text x="24" y="42" class="mono" fill="#d8b4fe" font-size="14" font-weight="800" letter-spacing="1.6">AXIOM GATE</text>
+    <text x="24" y="84" class="sans" fill="#f8fafc" font-size="23" font-weight="800">propext · Choice · Quot</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="72" y1="564" x2="1208" y2="564" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="72" y="596" class="mono" fill="#94a3b8" font-size="16" font-weight="700">github.com/Hardonian/UNIFORM  ·  Lean 4.36.0 · Python · Rust</text>
+  <text x="1208" y="596" class="mono" fill="#d8b4fe" font-size="15" font-weight="700" text-anchor="end">PUBLIC VERIFIED ARTIFACT</text>
+</svg>

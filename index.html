@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scott Hardie (Hardonian) — Interactive Proof &amp; Systems Architecture Hub</title>
+  <meta name="description" content="Deterministic boundaries around probabilistic models: PostgreSQL FORCE RLS, Lean 4.36.0 formal verification (Cardozo arXiv:2612.27766v1), OpenXLA/PJRT compilers, and MCP policy gateways." />
+  <meta property="og:title" content="Scott Hardie (Hardonian) — Hardonia Proof &amp; Architecture Hub" />
+  <meta property="og:description" content="Live CI-verified proof telemetry, interactive Cardozo Lean 4.36.0 module DAG, 5-stage deterministic AI boundary stack, and live deployments." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hardonian.github.io/Hardonian/" />
+  <meta property="og:image" content="https://hardonian.github.io/Hardonian/assets/og/hardonia-hub.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://hardonian.github.io/Hardonian/assets/og/hardonia-hub.png" />
+  <style>
+    :root {
+      --bg: #070b12;
+      --bg-elev: #0d1422;
+      --bg-card: #111a2c;
+      --bg-code: #090f1a;
+      --border: #233146;
+      --border-strong: #334663;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --teal: #2dd4bf;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --violet: #c084fc;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --grid: rgba(30, 41, 59, 0.42);
+      --shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+      --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-code: #f1f5f9;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --teal: #0f766e;
+      --cyan: #0369a1;
+      --indigo: #4338ca;
+      --violet: #6d28d9;
+      --emerald: #047857;
+      --amber: #b45309;
+      --grid: rgba(148, 163, 184, 0.22);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--text-muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .theme-btn {
+      background: var(--bg-code);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--cyan); }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .thesis {
+      margin: 0 0 20px;
+      max-width: 78ch;
+      color: var(--text-muted);
+      font-size: 15.5px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      transition: border-color 0.15s, transform 0.12s;
+    }
+    .btn:hover {
+      border-color: var(--cyan);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: var(--cyan);
+      color: #06101c;
+      border-color: var(--cyan);
+    }
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+
+    /* Telemetry Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent, var(--cyan));
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+    .metric-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent, var(--cyan));
+      text-transform: uppercase;
+    }
+    .metric-val {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 4px 0 2px;
+      letter-spacing: -0.01em;
+    }
+    .metric-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* CI Strip */
+    .ci-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+    .ci-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ci-pill:hover { border-color: var(--emerald); text-decoration: none; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dot-ok { background: var(--emerald); }
+    .dot-warn { background: var(--amber); }
+
+    /* Sections */
+    section {
+      margin-top: 28px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.015em;
+    }
+    .sec-meta {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Interactive 5-Stage Loop */
+    .stages-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 780px) {
+      .stages-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .stage-btn {
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .stage-btn:hover { border-color: var(--border-strong); }
+    .stage-btn.active {
+      border-color: var(--stage-accent, var(--cyan));
+      box-shadow: inset 0 0 0 1px var(--stage-accent, var(--cyan));
+    }
+    .stage-num {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--stage-accent, var(--cyan));
+      letter-spacing: 0.08em;
+    }
+    .stage-name { font-size: 14px; font-weight: 800; margin: 3px 0 2px; }
+    .stage-repo { font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+
+    .stage-detail {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 780px) {
+      .stage-detail { grid-template-columns: 1fr; }
+    }
+    .detail-kv { margin-bottom: 10px; font-size: 13.5px; }
+    .detail-kv strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+    }
+    .cmd-box {
+      position: relative;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--emerald);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--cyan); }
+
+    /* Interactive Cardozo Lean 4 DAG */
+    .dag-layout {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .dag-layout { grid-template-columns: 1fr; }
+    }
+    .dag-canvas-wrap {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+    #cardozo-dag {
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+      display: block;
+    }
+    .dag-node { cursor: pointer; }
+    .dag-node rect {
+      transition: stroke-width 0.12s, opacity 0.15s;
+    }
+    .dag-node.dimmed { opacity: 0.25; }
+    .dag-edge { transition: opacity 0.15s, stroke-width 0.15s; }
+    .dag-edge.dimmed { opacity: 0.12; }
+    .dag-inspector {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .dag-stat-row {
+      display: flex;
+      gap: 10px;
+      margin: 10px 0 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    /* Live Deployments & Portfolio Matrix */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      background: var(--bg-code);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--cyan);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .proj-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .proj-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .proj-title { font-size: 16px; font-weight: 800; color: var(--text); }
+    .proj-desc { margin: 0; font-size: 13.5px; color: var(--text-muted); }
+    .proj-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Monographs */
+    .mono-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+    }
+    .mono-item {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+    }
+    .mono-item:hover { border-color: var(--cyan); text-decoration: none; }
+    .mono-num {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--violet);
+    }
+    .mono-title { font-size: 13.5px; font-weight: 700; margin: 3px 0; }
+    .mono-sub { font-size: 12px; color: var(--text-muted); }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="pulse" aria-hidden="true"></span>
+        <span>HARDONIA // INTERACTIVE PROOF &amp; ARCHITECTURE HUB</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#loop">Boundary Stack</a>
+        <a href="#cardozo">Cardozo Lean 4 DAG</a>
+        <a href="#systems">Flagship Systems</a>
+        <a href="#monographs">Monographs</a>
+        <a href="https://github.com/Hardonian" target="_blank" rel="noopener">GitHub Profile</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">THEME</button>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="eyebrow">Scott Hardie · Solutions Architect @ McGraw Hill (President's Award) · Toronto</div>
+      <h1>Deterministic Boundaries Around Probabilistic Models</h1>
+      <p class="thesis">
+        Kernel-enforced tenant isolation (<code>PostgreSQL FORCE RLS</code>, eBPF/WASM), machine-checked formal verification
+        (<code>Lean 4.36.0</code>, <code>Quint</code>), and bit-exact ML compiler &amp; NPU infrastructure (<code>OpenXLA</code>, <code>PJRT</code>, <code>XDNA 2</code>).
+        Every metric below is backed by checked-in source files and CI workflows.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Hardonian" target="_blank" rel="noopener">GitHub Profile</a>
+        <a class="btn" href="https://www.settler.dev" target="_blank" rel="noopener">Live: Settler.dev</a>
+        <a class="btn" href="https://hardonian.github.io/XLAxiom/" target="_blank" rel="noopener">Live: XLAxiom</a>
+        <a class="btn" href="https://ready-layer.vercel.app" target="_blank" rel="noopener">Live: ReadyLayer</a>
+        <a class="btn" href="https://github.com/Hardonian/Hardonian/blob/main/EXECUTIVE_BRIEF.md" target="_blank" rel="noopener">Executive Brief</a>
+        <a class="btn" href="https://www.linkedin.com/in/scottrmhardie/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:scottrmhardie@gmail.com?subject=Role%20or%20systems%20conversation">Email</a>
+      </div>
+
+      <div class="metrics-grid" id="metrics-grid">
+        <div class="metric-card" style="--accent: var(--violet);">
+          <div class="metric-label">Formal Proof · UNIFORM</div>
+          <div class="metric-val" id="m-lean">Lean 4.36.0 · 0 sorry</div>
+          <div class="metric-sub" id="m-lean-sub">1,052 non-frontier thms · 572 Cardozo</div>
+        </div>
+        <div class="metric-card" style="--accent: var(--indigo);">
+          <div class="metric-label">Compilers · XLA / NPU</div>
+          <div class="metric-val" id="m-comp">XLAxiom v3.3.0 · PJRT v0.2.0</div>
+          <div class="metric-sub" id="m-comp-sub">PyPI xlaxiom 3.2.0 · Miri UB-clean</div>
+        </div>
+        <div class="metric-card" style="--accent: var(--emerald);">
+          <div class="metric-label">Tenant Isolation · Live</div>
+          <div class="metric-val" id="m-settler">Settler.dev · FORCE RLS</div>
+          <div class="metric-sub" id="m-settler-sub">v1.6.0 release (v1.8.0 tag) · 20+ gates</div>
+        </div>
+        <div class="metric-card" style="--accent: var(--cyan);">
+          <div class="metric-label">Pinned CI Health</div>
+          <div class="metric-val" id="m-ci">6/6 Gates Passing</div>
+          <div class="metric-sub" id="m-ci-sub">Verified via assets/telemetry.json</div>
+        </div>
+      </div>
+
+      <div class="ci-strip" id="ci-strip" aria-label="Pinned repository CI status">
+        <span style="color: var(--text-dim);">PINNED CI:</span>
+      </div>
+    </div>
+
+    <!-- SECTION 1: 5-Stage Interactive Boundary Stack -->
+    <section id="loop">
+      <div class="sec-head">
+        <h2>01 // Five-Stage Deterministic Boundary Stack</h2>
+        <span class="sec-meta">CLICK ANY STAGE TO INSPECT INVARIANT &amp; REPRODUCIBLE CHECK</span>
+      </div>
+      <div class="stages-bar" id="stages-bar"></div>
+      <div class="stage-detail" id="stage-detail"></div>
+    </section>
+
+    <!-- SECTION 2: Interactive Cardozo Lean 4.36.0 Proof DAG -->
+    <section id="cardozo">
+      <div class="sec-head">
+        <h2>02 // Cardozo (arXiv:2612.27766v1) Lean 4.36.0 Module DAG</h2>
+        <span class="sec-meta">19 MODULES · 30,835 LOC · 572 THEOREMS &amp; LEMMAS · 0 SORRY · STANDARD AXIOMS ONLY</span>
+      </div>
+      <p style="margin: 0 0 14px; font-size: 14px; color: var(--text-muted);">
+        Machine-checked formalization of Marcos Cardozo's Dec 2026 existence theorem for uniform equilibrium in finite
+        <em>n</em>-player absorbing and quitting games. Click any module node to trace its upstream imports, downstream dependents,
+        exact line &amp; theorem counts, and jump directly to the verified <code>.lean</code> source.
+      </p>
+      <div class="dag-layout">
+        <div class="dag-canvas-wrap">
+          <svg id="cardozo-dag" viewBox="0 0 700 470" role="img" aria-label="Cardozo Lean 4 module dependency graph"></svg>
+        </div>
+        <div class="dag-inspector" id="dag-inspector"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Flagship Systems & Live Deployments -->
+    <section id="systems">
+      <div class="sec-head">
+        <h2>03 // Flagship Systems &amp; Live Verification Surfaces</h2>
+        <span class="sec-meta">BACKED BY profile-projects.json + LIVE DEPLOYMENTS</span>
+      </div>
+      <div class="filter-row" id="filter-row"></div>
+      <div class="cards-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- SECTION 4: Architecture Monographs -->
+    <section id="monographs">
+      <div class="sec-head">
+        <h2>04 // Architecture Monograph Series</h2>
+        <span class="sec-meta">DEEP TECHNICAL DESIGN NOTES WITH EXECUTABLE VERIFIERS</span>
+      </div>
+      <div class="mono-list" id="monographs-grid"></div>
+    </section>
+
+    <footer>
+      <span>Hardonian // Scott Hardie · Toronto, Canada · Apache-2.0 / MIT Open Source</span>
+      <span id="footer-stamp">Telemetry snapshot loaded</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Theme handling
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem("hardonia-theme");
+      const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      const initialTheme = savedTheme || (prefersLight ? "light" : "dark");
+      root.setAttribute("data-theme", initialTheme);
+      const themeBtn = document.getElementById("theme-toggle");
+      function syncThemeLabel() {
+        const t = root.getAttribute("data-theme");
+        themeBtn.textContent = t === "dark" ? "LIGHT MODE" : "DARK MODE";
+      }
+      syncThemeLabel();
+      themeBtn.addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("hardonia-theme", next);
+        syncThemeLabel();
+      });
+
+      // Copy helper
+      function bindCopy(btn, text) {
+        btn.addEventListener("click", function () {
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = "COPIED";
+            setTimeout(function () { btn.textContent = "COPY"; }, 1400);
+          });
+        });
+      }
+
+      // 1. Five-Stage Boundary Stack Data
+      const STAGES = [
+        {
+          id: "observe",
+          num: "01 · OBSERVE",
+          name: "Spend & Telemetry",
+          repo: "TokenGoblin · TokPulse",
+          accent: "var(--teal)",
+          failure: "Recursive agent tool loops burn token budgets and saturate tail latency minutes before cloud billing alerts trigger.",
+          invariant: "Sub-millisecond (< 1 ms) Go stream ingestion with per-tenant hard quota circuit breakers and deterministic fallback model routing.",
+          repos: [
+            { label: "TokenGoblin (Go)", url: "https://github.com/Hardonian/TokenGoblin" },
+            { label: "TokPulse Live", url: "https://tokpulse.vercel.app" },
+            { label: "Monograph 03", url: "https://github.com/Hardonian/Hardonian/blob/main/OPENAI_CAMPAIGN/content/03_from_prototype_to_production_enterprise_agents.md" }
+          ],
+          cmd: "git clone https://github.com/Hardonian/TokenGoblin.git && cd TokenGoblin && go test -bench=. ./internal/ingestion/..."
+        },
+        {
+          id: "control",
+          num: "02 · CONTROL",
+          name: "Policy & MCP Gate",
+          repo: "ReadyLayer · ControlPlane",
+          accent: "var(--cyan)",
+          failure: "Prompt injection hijacks tool schemas when model planners hold raw API credentials or broad execution permissions.",
+          invariant: "Models emit unprivileged intent only; an out-of-band MCP gateway evaluates deterministic policy and mints single-use SHA-256 capability tokens.",
+          repos: [
+            { label: "ReadyLayer Repo", url: "https://github.com/Hardonian/ReadyLayer" },
+            { label: "ReadyLayer Live", url: "https://ready-layer.vercel.app" },
+            { label: "Monograph 02", url: "https://github.com/Hardonian/Hardonian/blob/main/OPENAI_CAMPAIGN/content/02_enterprise_tool_calling_authorization_outside_model.md" }
+          ],
+          cmd: "git clone https://github.com/Hardonian/ReadyLayer.git && cd ReadyLayer && npm ci && npm run test"
+        },
+        {
+          id: "operate",
+          num: "03 · OPERATE",
+          name: "Compilers & Kernels",
+          repo: "XLAxiom · pjrt-xdna2-rs",
+          accent: "var(--indigo)",
+          failure: "Silent FP8/subnormal compiler drift, HLO resharding errors, and C++ FFI UB corrupt inference accuracy and NPU SRAM boundaries.",
+          invariant: "Zero-dep Rust 0-ULP e-graph verification & FP8 abstract interpretation (XLAxiom) + Miri-verified PJRT v0.56 C-ABI & #![no_std] SRAM partitioning (pjrt-xdna2-rs).",
+          repos: [
+            { label: "XLAxiom Live Site", url: "https://hardonian.github.io/XLAxiom/" },
+            { label: "Sample HTML Diff", url: "https://github.com/Hardonian/XLAxiom/blob/main/docs/assets/report-sample-checkpoint.html" },
+            { label: "pjrt-xdna2-rs v0.2.0", url: "https://github.com/Hardonian/pjrt-xdna2-rs/releases/tag/v0.2.0" }
+          ],
+          cmd: "pip install xlaxiom && pytest --xlaxiom-rich-asserts --xlaxiom-save-html"
+        },
+        {
+          id: "prove",
+          num: "04 · PROVE",
+          name: "Formal Certificates",
+          repo: "UNIFORM · veridag",
+          accent: "var(--violet)",
+          failure: "Informal proofs, unverified game-theoretic equilibrium claims, and concurrent DAG races leave subtle edge-case soundness holes.",
+          invariant: "Lean 4.36.0 kernel-checked proofs strictly within {propext, Classical.choice, Quot.sound} (0 sorry) + Quint formal models for causal DAG execution.",
+          repos: [
+            { label: "Cardozo Proof (Lean)", url: "https://github.com/Hardonian/UNIFORM/blob/main/lean/Uniform/CardozoAbsorbing2026.lean" },
+            { label: "arXiv:2612.27766v1", url: "https://arxiv.org/abs/2612.27766v1" },
+            { label: "veridag v1.0.0", url: "https://github.com/Hardonian/veridag/releases/tag/v1.0.0" }
+          ],
+          cmd: "cd lean && lake build Uniform.CardozoAbsorbing2026 && uv run python scripts/check_lean_axioms.py"
+        },
+        {
+          id: "reconcile",
+          num: "05 · RECONCILE",
+          name: "Audit & Ledger",
+          repo: "Settler · Settler.dev",
+          accent: "var(--emerald)",
+          failure: "Application-layer WHERE tenant_id filters fail open on generated queries, and operational ledgers diverge without replayable proof.",
+          invariant: "Session JWTs bound directly in PostgreSQL FORCE ROW LEVEL SECURITY across 20+ CI gates, paired with two-way matching and SHA-256 replay envelopes.",
+          repos: [
+            { label: "Settler.dev Live", url: "https://www.settler.dev" },
+            { label: "Settler Repo (v1.6.0)", url: "https://github.com/Hardonian/Settler" },
+            { label: "Monograph 01", url: "https://github.com/Hardonian/Hardonian/blob/main/OPENAI_CAMPAIGN/content/01_safe_multi_tenant_ai_agents_postgres_rls.md" }
+          ],
+          cmd: "git clone https://github.com/Hardonian/Settler.git && cd Settler && pnpm install && pnpm test"
+        }
+      ];
+
+      let activeStage = "prove";
+      const stagesBar = document.getElementById("stages-bar");
+      const stageDetail = document.getElementById("stage-detail");
+
+      function renderStages() {
+        stagesBar.innerHTML = "";
+        STAGES.forEach(function (st) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "stage-btn" + (st.id === activeStage ? " active" : "");
+          btn.style.setProperty("--stage-accent", st.accent);
+          btn.innerHTML =
+            '<div class="stage-num">' + st.num + '</div>' +
+            '<div class="stage-name">' + st.name + '</div>' +
+            '<div class="stage-repo">' + st.repo + '</div>';
+          btn.addEventListener("click", function () {
+            activeStage = st.id;
+            renderStages();
+          });
+          stagesBar.appendChild(btn);
+        });
+
+        const cur = STAGES.find(function (s) { return s.id === activeStage; });
+        const linksHtml = cur.repos.map(function (r) {
+          return '<a class="btn" href="' + r.url + '" target="_blank" rel="noopener">' + r.label + ' ↗</a>';
+        }).join(" ");
+
+        stageDetail.innerHTML =
+          '<div>' +
+            '<div class="detail-kv"><strong>Failure Mode Mitigated</strong>' + cur.failure + '</div>' +
+            '<div class="detail-kv"><strong>Enforced Boundary Invariant</strong>' + cur.invariant + '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">' + linksHtml + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="detail-kv"><strong>Reproducible Verification Command</strong></div>' +
+            '<div class="cmd-box"><button class="copy-btn" type="button" id="stage-copy">COPY</button>' + cur.cmd + '</div>' +
+          '</div>';
+        bindCopy(document.getElementById("stage-copy"), cur.cmd);
+      }
+      renderStages();
+
+      // 2. Real Cardozo Lean 4.36.0 19-Module DAG
+      const CARDOZO_NODES = [
+        { id: "BrouwerDegree", x: 90, y: 40, layer: "Topology", lines: 2965, thms: 55, path: "Uniform/Cardozo/BrouwerDegree.lean", imports: [], role: "Brouwer topological degree foundations, homotopy invariance, and excision on Euclidean domains." },
+        { id: "AbsorbingModel", x: 350, y: 40, layer: "Game Core", lines: 590, thms: 34, path: "Uniform/Cardozo/AbsorbingModel.lean", imports: [], role: "Core finite n-player absorbing game definitions, exit probabilities, and payoff structures." },
+        { id: "CubeDegree", x: 90, y: 108, layer: "Topology", lines: 247, thms: 9, path: "Uniform/Cardozo/CubeDegree.lean", imports: ["BrouwerDegree"], role: "Degree lifting and boundary sign conditions specialized to compact product cubes." },
+        { id: "ExitDecomposition", x: 350, y: 108, layer: "Game Core", lines: 814, thms: 24, path: "Uniform/Cardozo/ExitDecomposition.lean", imports: ["AbsorbingModel"], role: "Algebraic decomposition of continuation vs. absorbing exit payoffs under mixed profiles." },
+        { id: "OpenSetDegree", x: 90, y: 176, layer: "Topology", lines: 1266, thms: 43, path: "Uniform/Cardozo/OpenSetDegree.lean", imports: ["CubeDegree"], role: "Local residual degree excision on open target components inside the price box." },
+        { id: "GeneralNPlayer", x: 350, y: 176, layer: "Game Core", lines: 4871, thms: 79, path: "Uniform/Cardozo/GeneralNPlayer.lean", imports: ["AbsorbingModel", "ExitDecomposition"], role: "Finite-tree testing, monitoring, and multi-player punishment machinery for arbitrary n." },
+        { id: "TreePrice", x: 255, y: 244, layer: "Price & Safe", lines: 409, thms: 18, path: "Uniform/Cardozo/TreePrice.lean", imports: ["GeneralNPlayer"], role: "Price descent estimates and safe-equilibrium restriction at a price minimum D." },
+        { id: "LimitingMinmax", x: 455, y: 244, layer: "Game Core", lines: 2953, thms: 68, path: "Uniform/Cardozo/LimitingMinmax.lean", imports: ["AbsorbingModel", "GeneralNPlayer"], role: "Semialgebraic projection proof constructing the limiting minmax vector ℓ." },
+        { id: "TwoAndThreePlayer", x: 605, y: 244, layer: "Base Cases", lines: 1854, thms: 21, path: "Uniform/Cardozo/TwoAndThreePlayer.lean", imports: ["GeneralNPlayer"], role: "Base case closures for card I ≤ 2 quitting and low-player absorbing reductions." },
+        { id: "ProtectedProduct", x: 255, y: 310, layer: "Price & Safe", lines: 431, thms: 15, path: "Uniform/Cardozo/ProtectedProduct.lean", imports: ["CubeDegree", "TreePrice"], role: "Protected safe product profiles bounding solo deviation receipts below ℓ - h/4." },
+        { id: "SafeLabels", x: 165, y: 368, layer: "Price & Safe", lines: 85, thms: 2, path: "Uniform/Cardozo/SafeLabels.lean", imports: ["ProtectedProduct"], role: "Fixed Section 5 safe label list and strict label cardinality predicates." },
+        { id: "LabelTransport", x: 345, y: 368, layer: "Price & Safe", lines: 134, thms: 3, path: "Uniform/Cardozo/LabelTransport.lean", imports: ["ProtectedProduct"], role: "Transport of strict label bounds from price minima down to the first floor." },
+        { id: "BlockMotion", x: 90, y: 244, layer: "Perturbation", lines: 3310, thms: 57, path: "Uniform/Cardozo/BlockMotion.lean", imports: ["SafeLabels"], role: "Fixed-depth signal block motion lemmas controlling local label transitions." },
+        { id: "MultiController", x: 90, y: 310, layer: "Perturbation", lines: 2928, thms: 33, path: "Uniform/Cardozo/MultiController.lean", imports: ["BlockMotion"], role: "Multi-controller regularity isolating single-controller vs. multi-controller regimes." },
+        { id: "PerturbedField", x: 90, y: 428, layer: "Perturbation", lines: 1284, thms: 48, path: "Uniform/Cardozo/PerturbedField.lean", imports: ["MultiController", "OpenSetDegree"], role: "Perturbed score-field root isolation preserving global unit degree." },
+        { id: "LimitingGraph", x: 240, y: 428, layer: "Perturbation", lines: 2177, thms: 16, path: "Uniform/Cardozo/LimitingGraph.lean", imports: ["PerturbedField"], role: "Limiting transition graph convergence as perturbation scale vanishes." },
+        { id: "PerturbedGame", x: 390, y: 428, layer: "Perturbation", lines: 2116, thms: 17, path: "Uniform/Cardozo/PerturbedGame.lean", imports: ["LabelTransport", "LimitingGraph"], role: "Perturbed absorbing game lifting connecting label transport and limiting graphs." },
+        { id: "FirstLoss", x: 530, y: 368, layer: "Closure", lines: 2253, thms: 23, path: "Uniform/Cardozo/FirstLoss.lean", imports: ["PerturbedGame"], role: "Excised residual-degree comparison across mountain-pass first-loss components." },
+        { id: "CardozoAbsorbing2026", x: 560, y: 428, layer: "Main Theorem", lines: 148, thms: 7, path: "Uniform/CardozoAbsorbing2026.lean", imports: ["FirstLoss", "LabelTransport", "LimitingMinmax", "SafeLabels", "TwoAndThreePlayer"], role: "Main public theorem file: exists_uniform_equilibrium_absorbing_finite (Theorem 1) & exists_uniform_equilibrium_quitting_finite (Corollary 1)." }
+      ];
+
+      const LAYER_COLORS = {
+        "Topology": "#38bdf8",
+        "Game Core": "#2dd4bf",
+        "Price & Safe": "#818cf8",
+        "Base Cases": "#64748b",
+        "Perturbation": "#c084fc",
+        "Closure": "#f472b6",
+        "Main Theorem": "#34d399"
+      };
+
+      const nodeMap = {};
+      CARDOZO_NODES.forEach(function (n) { nodeMap[n.id] = n; });
+      const dagSvg = document.getElementById("cardozo-dag");
+      const dagInspector = document.getElementById("dag-inspector");
+      let selectedNode = "CardozoAbsorbing2026";
+
+      function getDependents(id) {
+        return CARDOZO_NODES.filter(function (n) { return n.imports.indexOf(id) !== -1; }).map(function (n) { return n.id; });
+      }
+
+      function renderDag() {
+        const ns = "http://www.w3.org/2000/svg";
+        dagSvg.innerHTML = "";
+        const sel = nodeMap[selectedNode];
+        const upstream = new Set(sel.imports);
+        const downstream = new Set(getDependents(selectedNode));
+        const connected = new Set([selectedNode].concat(sel.imports, Array.from(downstream)));
+
+        // Edges
+        CARDOZO_NODES.forEach(function (target) {
+          target.imports.forEach(function (srcId) {
+            const src = nodeMap[srcId];
+            if (!src) return;
+            const activeEdge = (target.id === selectedNode) || (srcId === selectedNode);
+            const path = document.createElementNS(ns, "path");
+            const mx = (src.x + target.x) / 2;
+            const my = (src.y + target.y) / 2;
+            path.setAttribute("d", "M " + src.x + " " + src.y + " Q " + mx + " " + (my - 12) + " " + target.x + " " + target.y);
+            path.setAttribute("fill", "none");
+            path.setAttribute("stroke", activeEdge ? LAYER_COLORS[target.layer] : "#475569");
+            path.setAttribute("stroke-width", activeEdge ? "2.2" : "1.1");
+            path.setAttribute("class", "dag-edge" + (activeEdge ? "" : " dimmed"));
+            dagSvg.appendChild(path);
+          });
+        });
+
+        // Nodes
+        CARDOZO_NODES.forEach(function (n) {
+          const g = document.createElementNS(ns, "g");
+          const isSel = n.id === selectedNode;
+          const isConn = connected.has(n.id);
+          g.setAttribute("class", "dag-node" + (isConn ? "" : " dimmed"));
+          g.setAttribute("transform", "translate(" + (n.x - 62) + "," + (n.y - 18) + ")");
+
+          const rect = document.createElementNS(ns, "rect");
+          rect.setAttribute("width", "124");
+          rect.setAttribute("height", "36");
+          rect.setAttribute("rx", "7");
+          rect.setAttribute("fill", isSel ? LAYER_COLORS[n.layer] : "var(--bg-card)");
+          rect.setAttribute("fill-opacity", isSel ? "0.22" : "0.95");
+          rect.setAttribute("stroke", LAYER_COLORS[n.layer]);
+          rect.setAttribute("stroke-width", isSel ? "2.4" : "1.3");
+          g.appendChild(rect);
+
+          const label = document.createElementNS(ns, "text");
+          label.setAttribute("x", "62");
+          label.setAttribute("y", "16");
+          label.setAttribute("text-anchor", "middle");
+          label.setAttribute("fill", "var(--text)");
+          label.setAttribute("font-size", n.id.length > 16 ? "9.2" : "10.3");
+          label.setAttribute("font-weight", "700");
+          label.setAttribute("font-family", "var(--mono)");
+          label.textContent = n.id;
+          g.appendChild(label);
+
+          const sub = document.createElementNS(ns, "text");
+          sub.setAttribute("x", "62");
+          sub.setAttribute("y", "29");
+          sub.setAttribute("text-anchor", "middle");
+          sub.setAttribute("fill", "var(--text-muted)");
+          sub.setAttribute("font-size", "9");
+          sub.setAttribute("font-family", "var(--mono)");
+          sub.textContent = n.thms + " thms · " + n.lines + " L";
+          g.appendChild(sub);
+
+          g.addEventListener("click", function () {
+            selectedNode = n.id;
+            renderDag();
+          });
+          dagSvg.appendChild(g);
+        });
+
+        // Inspector panel
+        const ghUrl = "https://github.com/Hardonian/UNIFORM/blob/main/lean/" + sel.path;
+        const upTags = sel.imports.length
+          ? sel.imports.map(function (i) { return '<button type="button" class="tag" data-jump="' + i + '" style="cursor:pointer;">← ' + i + '</button>'; }).join(" ")
+          : '<span class="tag">Root leaf (Mathlib + MathEconLib991)</span>';
+        const downList = Array.from(downstream);
+        const downTags = downList.length
+          ? downList.map(function (i) { return '<button type="button" class="tag" data-jump="' + i + '" style="cursor:pointer;">' + i + ' →</button>'; }).join(" ")
+          : '<span class="tag">Terminal public API module</span>';
+
+        dagInspector.innerHTML =
+          '<div class="mono" style="font-size:11px;font-weight:800;color:' + LAYER_COLORS[sel.layer] + ';letter-spacing:0.08em;">' + sel.layer.toUpperCase() + ' // LEAN 4.36.0</div>' +
+          '<h3 style="margin:4px 0 6px;font-size:18px;">' + sel.id + '</h3>' +
+          '<div class="dag-stat-row">' +
+            '<span class="tag">' + sel.thms + ' theorems/lemmas</span>' +
+            '<span class="tag">' + sel.lines.toLocaleString() + ' LOC</span>' +
+            '<span class="tag" style="color:var(--emerald);">0 sorry</span>' +
+          '</div>' +
+          '<p style="margin:0 0 12px;font-size:13.5px;color:var(--text-muted);">' + sel.role + '</p>' +
+          '<div class="detail-kv"><strong>Direct Imports</strong><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">' + upTags + '</div></div>' +
+          '<div class="detail-kv"><strong>Imported By</strong><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">' + downTags + '</div></div>' +
+          '<div style="margin-top:14px;">' +
+            '<a class="btn btn-primary" href="' + ghUrl + '" target="_blank" rel="noopener">Inspect ' + sel.id + '.lean ↗</a>' +
+          '</div>';
+
+        dagInspector.querySelectorAll("[data-jump]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            selectedNode = b.getAttribute("data-jump");
+            renderDag();
+          });
+        });
+      }
+      renderDag();
+
+      // 3. Projects Matrix (hydrated from profile-projects.json with rich live links)
+      const LIVE_URLS = {
+        "Settler": { label: "Live: Settler.dev", url: "https://www.settler.dev" },
+        "XLAxiom": { label: "Live Site", url: "https://hardonian.github.io/XLAxiom/" },
+        "ReadyLayer": { label: "Live App", url: "https://ready-layer.vercel.app" }
+      };
+
+      const FALLBACK_PROJECTS = [
+        { name: "Settler", role: "Reconcile", maturity: "stable", release_tag: "v1.6.0", language: "TypeScript", proof: "Live Settler.dev, PostgreSQL FORCE RLS isolation, 20+ CI gates, reconciliation benchmarks (v1.8.0 tag).", repository: "https://github.com/Hardonian/Settler", documentation: "https://github.com/Hardonian/Settler/blob/main/docs/ARCHITECTURE.md", evidence: "https://github.com/Hardonian/Settler/blob/main/benchmarks/reconciliationBenchmark.ts" },
+        { name: "UNIFORM", role: "Prove", maturity: "research", language: "Lean 4 / Python", proof: "Closed Cardozo (arXiv:2612.27766v1) in Lean 4.36.0 (1,052 non-frontier theorems, 0 sorry, standard axioms) + exact SMT.", repository: "https://github.com/Hardonian/UNIFORM", documentation: "https://github.com/Hardonian/UNIFORM/blob/main/docs/ARCHITECTURE.md", evidence: "https://github.com/Hardonian/UNIFORM/blob/main/lean/Uniform/CardozoAbsorbing2026.lean" },
+        { name: "XLAxiom", role: "Verify", maturity: "stable", release_tag: "v3.3.0", language: "Rust / Python", proof: "6-crate zero-dep Rust 0-ULP e-graph verifier, FP8 interval abstract interpreter, interactive HTML checkpoint diffs, PyPI 3.2.0.", repository: "https://github.com/Hardonian/XLAxiom", documentation: "https://github.com/Hardonian/XLAxiom/blob/main/docs/architecture/overview.md", evidence: "https://github.com/Hardonian/XLAxiom/blob/main/docs/assets/report-sample-checkpoint.html" },
+        { name: "pjrt-xdna2-rs", role: "Compile", maturity: "beta", release_tag: "v0.2.0", language: "Rust (no_std)", proof: "Miri-verified OpenXLA PJRT v0.56 C-ABI plugin, 6-pass StableHLO-to-MLIR-AIE compiler, #![no_std] XDNA 2 SRAM kernel.", repository: "https://github.com/Hardonian/pjrt-xdna2-rs", documentation: "https://github.com/Hardonian/pjrt-xdna2-rs/blob/main/README.md", evidence: "https://github.com/Hardonian/pjrt-xdna2-rs/blob/main/crates/pjrt-xdna2-plugin/tests/pjrt_e2e.rs" },
+        { name: "ReadyLayer", role: "Govern", maturity: "beta", language: "TypeScript", proof: "Out-of-band MCP capability gateway minting single-use SHA-256 approval tokens and policy evidence exports.", repository: "https://github.com/Hardonian/ReadyLayer", documentation: "https://github.com/Hardonian/ReadyLayer/blob/main/docs/runner/ARCHITECTURE.md", evidence: "https://github.com/Hardonian/ReadyLayer/blob/main/docs/EVIDENCE.md" },
+        { name: "TokenGoblin", role: "Observe", maturity: "beta", language: "Go", proof: "Sub-millisecond LLM stream ingestion, per-tenant spend circuit breakers, and deterministic fallback model routing.", repository: "https://github.com/Hardonian/TokenGoblin", documentation: "https://github.com/Hardonian/TokenGoblin/blob/main/docs/ARCHITECTURE_AND_SPEC.md", evidence: "https://github.com/Hardonian/TokenGoblin/blob/main/internal/ingestion/benchmark_test.go" }
+      ];
+
+      let allProjects = FALLBACK_PROJECTS;
+      let activeFilter = "ALL";
+      const filterRow = document.getElementById("filter-row");
+      const projectsGrid = document.getElementById("projects-grid");
+
+      function renderProjects() {
+        const roles = ["ALL"].concat(allProjects.map(function (p) { return p.role.toUpperCase(); }));
+        const uniqueRoles = Array.from(new Set(roles));
+        filterRow.innerHTML = "";
+        uniqueRoles.forEach(function (r) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "filter-btn" + (activeFilter === r ? " active" : "");
+          btn.textContent = r;
+          btn.addEventListener("click", function () {
+            activeFilter = r;
+            renderProjects();
+          });
+          filterRow.appendChild(btn);
+        });
+
+        projectsGrid.innerHTML = "";
+        allProjects.filter(function (p) {
+          return activeFilter === "ALL" || p.role.toUpperCase() === activeFilter;
+        }).forEach(function (p) {
+          const live = LIVE_URLS[p.name];
+          const card = document.createElement("article");
+          card.className = "proj-card";
+          card.innerHTML =
+            '<div>' +
+              '<div class="proj-top">' +
+                '<a class="proj-title" href="' + p.repository + '" target="_blank" rel="noopener">' + p.name + '</a>' +
+                '<span class="tag">' + p.role.toUpperCase() + (p.release_tag ? ' · ' + p.release_tag : '') + '</span>' +
+              '</div>' +
+              '<div class="mono" style="font-size:11px;color:var(--text-dim);margin:4px 0 8px;">' + p.language + ' · ' + p.maturity + '</div>' +
+              '<p class="proj-desc">' + p.proof + '</p>' +
+            '</div>' +
+            '<div class="proj-links">' +
+              '<a href="' + p.repository + '" target="_blank" rel="noopener">Repo ↗</a>' +
+              '<a href="' + p.documentation + '" target="_blank" rel="noopener">Architecture ↗</a>' +
+              '<a href="' + p.evidence + '" target="_blank" rel="noopener">Evidence ↗</a>' +
+              (live ? '<a href="' + live.url + '" target="_blank" rel="noopener" style="color:var(--emerald);font-weight:700;">' + live.label + ' ↗</a>' : '') +
+            '</div>';
+          projectsGrid.appendChild(card);
+        });
+      }
+      renderProjects();
+
+      // 4. Architecture Monographs
+      const MONOGRAPHS = [
+        { num: "01", title: "Safe Multi-Tenant AI Agents with Postgres RLS", sub: "Session-JWT claims bound in PostgreSQL FORCE RLS + negative CI isolation tests.", url: "https://github.com/Hardonian/Hardonian/blob/main/OPENAI_CAMPAIGN/content/01_safe_multi_tenant_ai_agents_postgres_rls.md" },
+        { num: "02", title: "Out-of-Band Enterprise Tool Authorization", sub: "Decoupling model intent from execution via external MCP gateways & single-use SHA-256 tokens.", url: "https://github.com/Hardonian/Hardonian/blob/main/OPENAI_CAMPAIGN/content/02_enterprise_tool_calling_authorization_outside_model.md" },
+        { num: "03", title: "Prototype to Production Enterprise AI Agents", sub: "Sub-millisecond telemetry, tenant quota circuit breakers, fallback routing, OTel scrubbing.", url: "https://github.com/Hardonian/Hardonian/blob/main/OPENAI_CAMPAIGN/content/03_from_prototype_to_production_enterprise_agents.md" },
+        { num: "04", title: "Zero-Knowledge eBPF Sandboxing & Causal DAGs", sub: "Quint formal state preconditions, zerokernel eBPF ZK-VMs, and SHA-256 replay envelopes.", url: "https://github.com/Hardonian/Hardonian/blob/main/OPENAI_CAMPAIGN/content/04_zero_knowledge_ebpf_sandboxing_and_causal_dags.md" },
+        { num: "05", title: "Permission-Aware Hybrid RAG & Provenance", sub: "Pre-filtered FORCE RLS + BM25/pgvector RRF fusion with [cite:chunk@sha256] verification.", url: "https://github.com/Hardonian/Hardonian/blob/main/OPENAI_CAMPAIGN/content/05_permission_aware_hybrid_rag_and_citation_provenance.md" },
+        { num: "06", title: "GPU KV-Cache Rooflines & Serving Topology", sub: "GQA PagedAttention memory bounds, Roofline ridge points, Triton INT4 dequant-GEMV.", url: "https://github.com/Hardonian/Hardonian/blob/main/OPENAI_CAMPAIGN/content/06_gpu_kv_cache_roofline_and_serving_topology.md" },
+        { num: "07", title: "Hardonia System Architecture Playbook", sub: "Bounded contexts, verified release tags, and cross-repository audit boundaries.", url: "https://github.com/Hardonian/Hardonian/blob/main/architecture-playbook/README.md" },
+        { num: "08", title: "Stochastic Games Formal Verification Record", sub: "Pinned toolchain matrix, verbatim #print axioms audit, and bundle SHA-256 checksums.", url: "https://github.com/Hardonian/UNIFORM/blob/main/docs/VERIFICATION_SOLAN_VIEILLE_2026-12-18.md" }
+      ];
+
+      const monoGrid = document.getElementById("monographs-grid");
+      MONOGRAPHS.forEach(function (m) {
+        const a = document.createElement("a");
+        a.className = "mono-item";
+        a.href = m.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.innerHTML =
+          '<div class="mono-num">MONOGRAPH ' + m.num + '</div>' +
+          '<div class="mono-title">' + m.title + '</div>' +
+          '<div class="mono-sub">' + m.sub + '</div>';
+        monoGrid.appendChild(a);
+      });
+
+      // Hydrate live telemetry.json & profile-projects.json
+      function applyTelemetry(t) {
+        if (!t) return;
+        if (t.lean) {
+          document.getElementById("m-lean").textContent = "Lean " + t.lean.toolchain + " · " + t.lean.sorry_count + " sorry";
+          document.getElementById("m-lean-sub").textContent =
+            t.lean.total_non_frontier_theorems.toLocaleString() + " non-frontier thms · " + t.lean.cardozo_theorems + " Cardozo";
+        }
+        if (t.releases && t.pypi) {
+          document.getElementById("m-comp").textContent =
+            "XLAxiom " + (t.releases.XLAxiom || "v3.3.0") + " · PJRT " + (t.releases["pjrt-xdna2-rs"] || "v0.2.0");
+          document.getElementById("m-comp-sub").textContent =
+            "PyPI xlaxiom " + (t.pypi.xlaxiom || "3.2.0") + " · agentaxiom " + (t.pypi.agentaxiom || "1.0.0");
+        }
+        if (t.pinned_ci) {
+          document.getElementById("m-ci").textContent = t.pinned_ci.passing + "/" + t.pinned_ci.total + " Gates Passing";
+          document.getElementById("m-ci-sub").textContent = "Verified " + (t.verified_utc || t.verified_date);
+          document.getElementById("footer-stamp").textContent = "CI-verified snapshot: " + (t.verified_utc || t.verified_date);
+
+          const strip = document.getElementById("ci-strip");
+          strip.innerHTML = '<span style="color: var(--text-dim);">PINNED CI:</span>';
+          (t.pinned_ci.workflows || []).forEach(function (w) {
+            const ok = w.conclusion === "success";
+            const a = document.createElement("a");
+            a.className = "ci-pill";
+            a.href = w.html_url || ("https://github.com/Hardonian/" + w.repo + "/actions");
+            a.target = "_blank";
+            a.rel = "noopener";
+            a.innerHTML = '<span class="dot ' + (ok ? "dot-ok" : "dot-warn") + '"></span>' + w.repo + ' · ' + w.conclusion;
+            strip.appendChild(a);
+          });
+        }
+      }
+
+      fetch("./assets/telemetry.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(applyTelemetry)
+        .catch(function () {});
+
+      fetch("./profile-projects.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (m) {
+          if (m && Array.isArray(m.projects) && m.projects.length) {
+            allProjects = m.projects;
+            renderProjects();
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

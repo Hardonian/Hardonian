@@ -1,0 +1,71 @@
+{
+  "verified_utc": "2026-12-26 22:26 UTC",
+  "verified_date": "2026-12-26",
+  "pinned_ci": {
+    "passing": 5,
+    "total": 6,
+    "workflows": [
+      {
+        "repo": "XLAxiom",
+        "workflow": "ci.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-25T00:47:19Z",
+        "html_url": "https://github.com/Hardonian/XLAxiom/actions/runs/51695842580"
+      },
+      {
+        "repo": "ReadyLayer",
+        "workflow": "security-gates.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-26T20:59:00Z",
+        "html_url": "https://github.com/Hardonian/ReadyLayer/actions/runs/52007733532"
+      },
+      {
+        "repo": "Settler",
+        "workflow": "security.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-22T01:26:43Z",
+        "html_url": "https://github.com/Hardonian/Settler/actions/runs/50943690188"
+      },
+      {
+        "repo": "UNIFORM",
+        "workflow": "ci.yml",
+        "conclusion": "failure",
+        "updated_at": "2026-12-26T22:21:29Z",
+        "html_url": "https://github.com/Hardonian/UNIFORM/actions/runs/52017119620"
+      },
+      {
+        "repo": "pjrt-xdna2-rs",
+        "workflow": "assurance-checks.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-25T00:44:19Z",
+        "html_url": "https://github.com/Hardonian/pjrt-xdna2-rs/actions/runs/51695680945"
+      },
+      {
+        "repo": "TokenGoblin",
+        "workflow": "ci.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-26T20:57:48Z",
+        "html_url": "https://github.com/Hardonian/TokenGoblin/actions/runs/52006921222"
+      }
+    ]
+  },
+  "lean": {
+    "toolchain": "4.36.0",
+    "cardozo_modules": 19,
+    "cardozo_theorems": 572,
+    "total_non_frontier_files": 43,
+    "total_non_frontier_theorems": 1052,
+    "sorry_count": 0
+  },
+  "releases": {
+    "XLAxiom": "v3.3.0",
+    "pjrt-xdna2-rs": "v0.2.0",
+    "Settler": "v1.6.0",
+    "veridag": "v1.0.0",
+    "AgentAxiom": "v0.5.0"
+  },
+  "pypi": {
+    "xlaxiom": "3.2.0",
+    "agentaxiom": "1.0.0"
+  }
+}

@@ -1,13 +1,21 @@
 # Scott Hardie — Applied AI & Distributed Systems Architect
 
-Deterministic boundaries around probabilistic models: kernel tenant isolation (`FORCE RLS`, eBPF/WASM), formal verification (`Lean 4`, `Quint`), and ML compiler correctness. **Solutions Architect @ McGraw Hill** (President's Award) · Toronto · [Executive Brief](EXECUTIVE_BRIEF.md) · [Architecture Playbook](architecture-playbook/README.md) · [LinkedIn](https://www.linkedin.com/in/scottrmhardie/) · [scottrmhardie@gmail.com](mailto:scottrmhardie@gmail.com?subject=Role%20or%20systems%20conversation)
+Deterministic boundaries around probabilistic models: kernel tenant isolation (`FORCE RLS`, eBPF/WASM), formal verification (`Lean 4.36`, `Quint`), and ML compiler correctness. **Solutions Architect @ McGraw Hill** (President's Award) · Toronto · **[Interactive Proof Hub](https://hardonian.github.io/Hardonian/)** · [Executive Brief](EXECUTIVE_BRIEF.md) · [Architecture Playbook](architecture-playbook/README.md) · [LinkedIn](https://www.linkedin.com/in/scottrmhardie/) · [Email](mailto:scottrmhardie@gmail.com?subject=Role%20or%20systems%20conversation)
+
+<a href="https://hardonian.github.io/Hardonian/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hardonia-telemetry-strip.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/hardonia-telemetry-strip-light.svg" />
+    <img src="assets/hardonia-telemetry-strip.svg" alt="Hardonia Live Verified Proof and CI Telemetry Strip" width="100%" />
+  </picture>
+</a>
 
 - **[Settler](https://github.com/Hardonian/Settler) ([Settler.dev](https://www.settler.dev)):** Multi-tenant reconciliation engine ([`v1.6.0`](https://github.com/Hardonian/Settler/releases/tag/v1.6.0) release, `v1.8.0` tag); session JWTs bound to Postgres `FORCE RLS` across 20+ CI gates.
-- **[UNIFORM](https://github.com/Hardonian/UNIFORM):** Closed Cardozo's Dec 2026 finite *n*-player absorbing/quitting uniform-equilibrium theorem ([`arXiv:2612.27766v1`](https://arxiv.org/abs/2612.27766v1)) — **[Lean 4.36.0, 573/573 theorems, `0 sorry`](https://github.com/Hardonian/UNIFORM/blob/main/lean/Uniform/CardozoAbsorbing2026.lean)**.
-- **[XLAxiom](https://github.com/Hardonian/XLAxiom) & [pjrt-xdna2-rs](https://github.com/Hardonian/pjrt-xdna2-rs):** [`XLAxiom v3.3.0`](https://github.com/Hardonian/XLAxiom/releases/tag/v3.3.0) ([PyPI `3.2.0`](https://pypi.org/project/xlaxiom/)) 0-ULP HLO/Shardy verifier + [`pjrt-xdna2-rs v0.2.0`](https://github.com/Hardonian/pjrt-xdna2-rs/releases/tag/v0.2.0) OpenXLA PJRT v0.56 plugin, StableHLO→MLIR-AIE compiler, `#![no_std]` XDNA 2 SRAM kernel.
-- **[ReadyLayer](https://github.com/Hardonian/ReadyLayer) & [TokenGoblin](https://github.com/Hardonian/TokenGoblin):** Out-of-band MCP capability gateway (single-use SHA-256 tokens) + `< 1 ms` Go LLM stream telemetry and quota circuit breakers.
+- **[UNIFORM](https://github.com/Hardonian/UNIFORM):** Closed Cardozo's Dec 2026 finite *n*-player absorbing/quitting uniform-equilibrium theorem ([`arXiv:2612.27766v1`](https://arxiv.org/abs/2612.27766v1)) — **[Lean 4.36.0, 1,052 non-frontier theorems, `0 sorry`](https://github.com/Hardonian/UNIFORM/blob/main/lean/Uniform/CardozoAbsorbing2026.lean)**.
+- **[XLAxiom](https://github.com/Hardonian/XLAxiom) & [pjrt-xdna2-rs](https://github.com/Hardonian/pjrt-xdna2-rs):** [`XLAxiom v3.3.0`](https://github.com/Hardonian/XLAxiom/releases/tag/v3.3.0) ([PyPI `3.2.0`](https://pypi.org/project/xlaxiom/) · [Live Site](https://hardonian.github.io/XLAxiom/)) 0-ULP HLO/Shardy verifier + [`pjrt-xdna2-rs v0.2.0`](https://github.com/Hardonian/pjrt-xdna2-rs/releases/tag/v0.2.0) Miri-verified OpenXLA PJRT v0.56 plugin & `#![no_std]` XDNA 2 SRAM kernel.
+- **[ReadyLayer](https://github.com/Hardonian/ReadyLayer) ([Live](https://ready-layer.vercel.app)) & [TokenGoblin](https://github.com/Hardonian/TokenGoblin):** Out-of-band MCP capability gateway (single-use SHA-256 tokens) + `< 1 ms` Go LLM stream telemetry and quota circuit breakers.
 
-[![Focus: Applied AI & Platform Infrastructure](https://img.shields.io/badge/FOCUS-APPLIED_AI_%7C_PLATFORM_INFRA-0369a1?style=flat-square&labelColor=0f172a)](#flagship-systems) [![Isolation: Postgres RLS & eBPF](https://img.shields.io/badge/ISOLATION-POSTGRES_RLS_%7C_eBPF-047857?style=flat-square&labelColor=0f172a)](#architecture--failure-mitigations) [![Role: Solutions Architect at McGraw Hill](https://img.shields.io/badge/MCGRAW_HILL-SOLUTIONS_ARCHITECT-3730a3?style=flat-square&labelColor=0f172a)](#enterprise-delivery--contact) [![Profile CI workflow status](https://img.shields.io/github/actions/workflow/status/Hardonian/Hardonian/profile-ci.yml?branch=main&style=flat-square&label=PROFILE_CI&labelColor=0f172a&logo=githubactions&logoColor=white)](https://github.com/Hardonian/Hardonian/actions/workflows/profile-ci.yml) [![Connect with Scott Hardie on LinkedIn](https://img.shields.io/badge/LINKEDIN-SCOTTRMHARDIE-0A66C2?style=flat-square&labelColor=0f172a&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/scottrmhardie/)
+[![Interactive Proof Hub](https://img.shields.io/badge/PROOF_HUB-INTERACTIVE_LIVE-0f766e?style=flat-square&labelColor=0f172a)](https://hardonian.github.io/Hardonian/) [![Focus: Applied AI & Platform Infrastructure](https://img.shields.io/badge/FOCUS-APPLIED_AI_%7C_PLATFORM_INFRA-0369a1?style=flat-square&labelColor=0f172a)](#flagship-systems) [![Isolation: Postgres RLS & eBPF](https://img.shields.io/badge/ISOLATION-POSTGRES_RLS_%7C_eBPF-047857?style=flat-square&labelColor=0f172a)](#architecture--failure-mitigations) [![Profile CI workflow status](https://img.shields.io/github/actions/workflow/status/Hardonian/Hardonian/profile-ci.yml?branch=main&style=flat-square&label=PROFILE_CI&labelColor=0f172a&logo=githubactions&logoColor=white)](https://github.com/Hardonian/Hardonian/actions/workflows/profile-ci.yml) [![Connect with Scott Hardie on LinkedIn](https://img.shields.io/badge/LINKEDIN-SCOTTRMHARDIE-0A66C2?style=flat-square&labelColor=0f172a&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/scottrmhardie/)
 
 ---
 
@@ -15,20 +23,20 @@ Deterministic boundaries around probabilistic models: kernel tenant isolation (`
 
 | Repository | Core Proof / Architecture | Stack & Status |
 | :--- | :--- | :--- |
-| **[Settler](https://github.com/Hardonian/Settler)** ([Settler.dev](https://www.settler.dev)) | Session-JWT PostgreSQL `FORCE RLS` tenant isolation, 2-way ledger matching, SHA-256 replay envelopes | TypeScript, Postgres RLS · [`v1.6.0`](https://github.com/Hardonian/Settler/releases/tag/v1.6.0) (`v1.8.0` tag) |
-| **[UNIFORM](https://github.com/Hardonian/UNIFORM)** | Cardozo ([`arXiv:2612.27766v1`](https://arxiv.org/abs/2612.27766v1)) *n*-player uniform equilibrium (573/573 theorems, `0 sorry`, standard axioms); `Fraction`/Sturm & `QF_NRA` SMT ([`2612.01161v1`](https://hexagonmath.org/2612.01161v1)) | Lean 4.36.0, Python, Rust · `1.0.0rc1` |
-| **[XLAxiom](https://github.com/Hardonian/XLAxiom)** | 6-crate zero-dep Rust 0-ULP HLO/Shardy e-graph verifier, delta-minimization, FP8 abstract interpreter, pytest forensics | Rust, Python · [`v3.3.0`](https://github.com/Hardonian/XLAxiom/releases/tag/v3.3.0), [PyPI `3.2.0`](https://pypi.org/project/xlaxiom/) |
-| **[pjrt-xdna2-rs](https://github.com/Hardonian/pjrt-xdna2-rs)** | Miri-verified OpenXLA PJRT v0.56 C-ABI plugin, 6-pass StableHLO→MLIR-AIE compiler, `#![no_std]` XDNA 2 SRAM kernel, Ed25519 receipts | Rust (`no_std`), MLIR-AIE · [`v0.2.0`](https://github.com/Hardonian/pjrt-xdna2-rs/releases/tag/v0.2.0) |
-| **[ReadyLayer](https://github.com/Hardonian/ReadyLayer)** | Out-of-band MCP policy gateway minting single-use SHA-256 capability tokens for unprivileged model planners | TypeScript, MCP · `beta` |
-| **[TokenGoblin](https://github.com/Hardonian/TokenGoblin)** | `< 1 ms` LLM stream ingestion, per-tenant hard spend circuit breakers, deterministic fallback model routing | Go, OpenTelemetry · `beta` |
-| **[AgentAxiom](https://github.com/Hardonian/AgentAxiom)** | Gemini/Vertex regression contracts, OTel `gen_ai.*` capture, Promptfoo golden eval export, Extism WASM runner | Python, WASM · [PyPI `1.0.0`](https://pypi.org/project/agentaxiom/), [`v0.5.0`](https://github.com/Hardonian/AgentAxiom/releases/tag/v0.5.0) |
-| **[veridag](https://github.com/Hardonian/veridag)** | Capability-checked causal DAG execution validated against Quint formal models and conformance vectors | Rust, Quint · [`v1.0.0`](https://github.com/Hardonian/veridag/releases/tag/v1.0.0) |
-| **[zerokernel](https://github.com/Hardonian/zerokernel)** | Zero-syscall eBPF ZK-VM sandbox with instruction metering and cryptographic execution receipts | Rust, eBPF, ZK · `v1.0.0` tag |
+| **[Settler](https://github.com/Hardonian/Settler)** · [Live](https://www.settler.dev) | Session-JWT Postgres `FORCE RLS`, 2-way ledger matching, SHA-256 replay | TS, Postgres · [`v1.6.0`](https://github.com/Hardonian/Settler/releases/tag/v1.6.0) |
+| **[UNIFORM](https://github.com/Hardonian/UNIFORM)** | Cardozo ([`2612.27766v1`](https://arxiv.org/abs/2612.27766v1)) *n*-player uniform equilibrium (`0 sorry`, std axioms); `QF_NRA` SMT | Lean 4.36, Py, Rust · `rc1` |
+| **[XLAxiom](https://github.com/Hardonian/XLAxiom)** · [Site](https://hardonian.github.io/XLAxiom/) | 6-crate zero-dep Rust 0-ULP HLO/Shardy e-graph verifier, FP8 abstract interp | Rust, Py · [`v3.3.0`](https://github.com/Hardonian/XLAxiom/releases/tag/v3.3.0) · [PyPI](https://pypi.org/project/xlaxiom/) |
+| **[pjrt-xdna2-rs](https://github.com/Hardonian/pjrt-xdna2-rs)** | Miri-verified PJRT v0.56 C-ABI, StableHLO→MLIR-AIE, `#![no_std]` SRAM kernel | Rust `no_std` · [`v0.2.0`](https://github.com/Hardonian/pjrt-xdna2-rs/releases/tag/v0.2.0) |
+| **[ReadyLayer](https://github.com/Hardonian/ReadyLayer)** · [Live](https://ready-layer.vercel.app) | Out-of-band MCP policy gateway minting single-use SHA-256 capability tokens | TypeScript, MCP · `beta` |
+| **[TokenGoblin](https://github.com/Hardonian/TokenGoblin)** | `< 1 ms` LLM stream ingestion, tenant spend circuit breakers, fallback routing | Go, OTel · `beta` |
+| **[AgentAxiom](https://github.com/Hardonian/AgentAxiom)** | Gemini/Vertex regression contracts, OTel `gen_ai.*`, Promptfoo + WASM runner | Py, WASM · [PyPI `1.0.0`](https://pypi.org/project/agentaxiom/) |
+| **[veridag](https://github.com/Hardonian/veridag)** | Capability-checked causal DAG validated against Quint models & test vectors | Rust, Quint · [`v1.0.0`](https://github.com/Hardonian/veridag/releases/tag/v1.0.0) |
+| **[zerokernel](https://github.com/Hardonian/zerokernel)** | Zero-syscall eBPF ZK-VM sandbox with metering & cryptographic receipts | Rust, eBPF, ZK · `v1.0.0` |
 
 <details>
 <summary><strong>Secondary, Experimental &amp; Supporting Systems (15 repositories &amp; verifiers)</strong></summary>
 
-- **[TokPulse](https://github.com/Hardonian/TokPulse)** (`Go/JS`, `v3.0.0` tag) — Real-time token observability, tail-latency tracking, Prometheus/OTel spend alerts.
+- **[TokPulse](https://github.com/Hardonian/TokPulse)** ([Live](https://tokpulse.vercel.app) · `Go/JS`, `v3.0.0` tag) — Real-time token observability, tail-latency tracking, Prometheus/OTel spend alerts.
 - **[ControlPlane](https://github.com/Hardonian/ControlPlane)** (`Rust/TS`, `v1.0.0` tag) — Deterministic workflow runtime with bounded buffers and telemetry backpressure.
 - **[FORGE](https://github.com/Hardonian/FORGE)** (`TS/Py`, `v1.0.0` tag) — Governed enterprise AI system builder and policy-gated lifecycle runner.
 - **[WorldVM](https://github.com/Hardonian/WorldVM)** (`Rust/Wasmtime`, `beta`) — Capability-isolated WASM sandbox (`27µs p99` frame budget, `28/28` synthetic tests).
@@ -47,14 +55,16 @@ Deterministic boundaries around probabilistic models: kernel tenant isolation (`
 <summary><strong>CI-Verified Canonical Evidence Matrix (<code>profile-projects.json</code>)</strong></summary>
 
 <!-- profile-projects:start -->
-_Public project metadata last verified **2026-12-21** · [source manifest](profile-projects.json) · [verification policy](CONTRIBUTING.md#project-metadata)_
+_Public project metadata last verified **2026-12-26** · [source manifest](profile-projects.json) · [verification policy](CONTRIBUTING.md#project-metadata)_
 
 | Project | Problem | Public evidence |
 | --- | --- | --- |
-| **[TokenGoblin](https://github.com/Hardonian/TokenGoblin)** · Go<br />Measure · `beta`<br />[![View TokenGoblin GitHub Actions CI workflow](https://github.com/Hardonian/TokenGoblin/actions/workflows/ci.yml/badge.svg)](https://github.com/Hardonian/TokenGoblin/actions/workflows/ci.yml) | LLM workloads need cost, usage, and routing data before teams can control inference spend. | Public ingestion benchmarks, cost and routing tests, and a repository-level CI workflow.<br />[Architecture](https://github.com/Hardonian/TokenGoblin/blob/main/docs/ARCHITECTURE_AND_SPEC.md) · [Evidence](https://github.com/Hardonian/TokenGoblin/blob/main/internal/ingestion/benchmark_test.go) |
-| **[ReadyLayer](https://github.com/Hardonian/ReadyLayer)** · TypeScript<br />Govern · `beta`<br />[![View ReadyLayer GitHub Actions CI workflow](https://github.com/Hardonian/ReadyLayer/actions/workflows/security-gates.yml/badge.svg)](https://github.com/Hardonian/ReadyLayer/actions/workflows/security-gates.yml) | AI-assisted delivery needs policy, review, and evidence before generated changes reach production. | Public policy contracts, evidence export documentation, test suites, and CI quality gates.<br />[Architecture](https://github.com/Hardonian/ReadyLayer/blob/main/docs/runner/ARCHITECTURE.md) · [Evidence](https://github.com/Hardonian/ReadyLayer/blob/main/docs/EVIDENCE.md) |
-| **[veridag](https://github.com/Hardonian/veridag)** · Rust<br />Prove · `research`<br />[![View veridag GitHub Actions CI workflow](https://github.com/Hardonian/veridag/actions/workflows/formal.yml/badge.svg)](https://github.com/Hardonian/veridag/actions/workflows/formal.yml) | Distributed execution needs explicit ordering, capability security, and cross-language conformance. | A public protocol specification, Quint formal models, test vectors, and dedicated conformance workflows.<br />[Architecture](https://github.com/Hardonian/veridag/blob/main/docs/architecture.md) · [Evidence](https://github.com/Hardonian/veridag/blob/main/formal/README.md) |
-| **[Settler](https://github.com/Hardonian/Settler)** · TypeScript<br />Reconcile · `stable` · [`v1.6.0`](https://github.com/Hardonian/Settler/releases/tag/v1.6.0)<br />[![View Settler GitHub Actions CI workflow](https://github.com/Hardonian/Settler/actions/workflows/security.yml/badge.svg)](https://github.com/Hardonian/Settler/actions/workflows/security.yml) | Payment, banking, and operational records diverge unless matching and evidence rules are explicit. | Multi-tenant reconciliation engine v1.8.0 (tagged), 20+ CI gates, and a public benchmark suite; v1.6.0 is the latest published GitHub release.<br />[Architecture](https://github.com/Hardonian/Settler/blob/main/docs/ARCHITECTURE.md) · [Evidence](https://github.com/Hardonian/Settler/blob/main/benchmarks/reconciliationBenchmark.ts) |
+| **[Settler](https://github.com/Hardonian/Settler)** · TypeScript<br />Reconcile · `stable` · [`v1.6.0`](https://github.com/Hardonian/Settler/releases/tag/v1.6.0)<br />[![View Settler GitHub Actions CI workflow](https://github.com/Hardonian/Settler/actions/workflows/security.yml/badge.svg)](https://github.com/Hardonian/Settler/actions/workflows/security.yml) | Multi-tenant financial and operational records leak or diverge without database-enforced isolation and deterministic matching. | Live Settler.dev, PostgreSQL FORCE RLS isolation, 20+ CI gates, and reconciliation benchmarks (v1.8.0 tag; v1.6.0 published release).<br />[Architecture](https://github.com/Hardonian/Settler/blob/main/docs/ARCHITECTURE.md) · [Evidence](https://github.com/Hardonian/Settler/blob/main/benchmarks/reconciliationBenchmark.ts) |
+| **[UNIFORM](https://github.com/Hardonian/UNIFORM)** · Lean 4 / Python<br />Prove · `research`<br />[![View UNIFORM GitHub Actions CI workflow](https://github.com/Hardonian/UNIFORM/actions/workflows/ci.yml/badge.svg)](https://github.com/Hardonian/UNIFORM/actions/workflows/ci.yml) | Finite n-player absorbing and quitting game equilibrium claims require kernel-checked formal proofs, not informal grids. | Closed Cardozo (arXiv:2612.27766v1) in Lean 4.36.0 (1,052 non-frontier theorems, 0 sorry, standard axioms) plus exact Fraction/SMT.<br />[Architecture](https://github.com/Hardonian/UNIFORM/blob/main/docs/ARCHITECTURE.md) · [Evidence](https://github.com/Hardonian/UNIFORM/blob/main/lean/Uniform/CardozoAbsorbing2026.lean) |
+| **[XLAxiom](https://github.com/Hardonian/XLAxiom)** · Rust / Python<br />Verify · `stable` · [`v3.3.0`](https://github.com/Hardonian/XLAxiom/releases/tag/v3.3.0)<br />[![View XLAxiom GitHub Actions CI workflow](https://github.com/Hardonian/XLAxiom/actions/workflows/ci.yml/badge.svg)](https://github.com/Hardonian/XLAxiom/actions/workflows/ci.yml) | Silent ML compiler and FP8/subnormal numerical regressions evade standard assert_allclose checks. | 6-crate zero-dep Rust 0-ULP e-graph verifier, FP8 interval abstract interpreter, interactive HTML diff reports, and PyPI package.<br />[Architecture](https://github.com/Hardonian/XLAxiom/blob/main/docs/architecture/overview.md) · [Evidence](https://github.com/Hardonian/XLAxiom/blob/main/docs/assets/report-sample-checkpoint.html) |
+| **[pjrt-xdna2-rs](https://github.com/Hardonian/pjrt-xdna2-rs)** · Rust (no_std)<br />Compile · `beta` · [`v0.2.0`](https://github.com/Hardonian/pjrt-xdna2-rs/releases/tag/v0.2.0)<br />[![View pjrt-xdna2-rs GitHub Actions CI workflow](https://github.com/Hardonian/pjrt-xdna2-rs/actions/workflows/assurance-checks.yml/badge.svg)](https://github.com/Hardonian/pjrt-xdna2-rs/actions/workflows/assurance-checks.yml) | Edge NPU accelerators need memory-safe OpenXLA PJRT plugins and verifiable SRAM tiling without C++ UB. | Miri-verified PJRT v0.56 C-ABI plugin, 6-pass StableHLO-to-MLIR-AIE compiler, #![no_std] XDNA 2 SRAM kernel, Ed25519 receipts.<br />[Architecture](https://github.com/Hardonian/pjrt-xdna2-rs/blob/main/README.md) · [Evidence](https://github.com/Hardonian/pjrt-xdna2-rs/blob/main/crates/pjrt-xdna2-plugin/tests/pjrt_e2e.rs) |
+| **[ReadyLayer](https://github.com/Hardonian/ReadyLayer)** · TypeScript<br />Govern · `beta`<br />[![View ReadyLayer GitHub Actions CI workflow](https://github.com/Hardonian/ReadyLayer/actions/workflows/security-gates.yml/badge.svg)](https://github.com/Hardonian/ReadyLayer/actions/workflows/security-gates.yml) | AI-assisted delivery needs out-of-band policy, capability authorization, and evidence before changes reach production. | Live ready-layer.vercel.app, MCP single-use SHA-256 capability contracts, evidence export specs, and security CI gates.<br />[Architecture](https://github.com/Hardonian/ReadyLayer/blob/main/docs/runner/ARCHITECTURE.md) · [Evidence](https://github.com/Hardonian/ReadyLayer/blob/main/docs/EVIDENCE.md) |
+| **[TokenGoblin](https://github.com/Hardonian/TokenGoblin)** · Go<br />Observe · `beta`<br />[![View TokenGoblin GitHub Actions CI workflow](https://github.com/Hardonian/TokenGoblin/actions/workflows/ci.yml/badge.svg)](https://github.com/Hardonian/TokenGoblin/actions/workflows/ci.yml) | LLM workloads burn spend and tail latency without sub-millisecond stream accounting and hard circuit breakers. | Public Go ingestion benchmarks (< 1 ms), per-tenant spend circuit breakers, fallback routing tests, and green CI.<br />[Architecture](https://github.com/Hardonian/TokenGoblin/blob/main/docs/ARCHITECTURE_AND_SPEC.md) · [Evidence](https://github.com/Hardonian/TokenGoblin/blob/main/internal/ingestion/benchmark_test.go) |
 <!-- profile-projects:end -->
 
 </details>
@@ -83,11 +93,29 @@ _Public project metadata last verified **2026-12-21** · [source manifest](profi
 | **Unproved game-theory bounds** | Exact `Fraction`/Sturm, `QF_NRA` SMT, Lean 4.36.0 `0 sorry` proofs ([Cardozo](https://arxiv.org/abs/2612.27766v1), [2612.01161v1](https://hexagonmath.org/2612.01161v1)) | [08 // Stochastic Games Record](https://github.com/Hardonian/UNIFORM/blob/main/docs/VERIFICATION_SOLAN_VIEILLE_2026-12-18.md) |
 
 <details>
-<summary><strong>Control-Plane Execution Diagram</strong></summary>
+<summary><strong>Control-Plane Execution Diagram &amp; Live Verifier Output</strong></summary>
 
 <br />
 
-<img src="assets/hardonian-control-plane.svg" alt="Hardonian Control Plane Architecture" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hardonian-control-plane.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/hardonian-control-plane-light.svg" />
+  <img src="assets/hardonian-control-plane.svg" alt="Hardonian Control Plane Architecture" width="100%" />
+</picture>
+
+<br />
+
+**XLAxiom Zero-Code Pytest Forensics (`pytest --xlaxiom-rich-asserts`)** — [Sample Checkpoint Diff Report](https://github.com/Hardonian/XLAxiom/blob/main/docs/assets/report-sample-checkpoint.html):
+
+<img src="https://raw.githubusercontent.com/Hardonian/XLAxiom/main/docs/assets/terminal-demo.svg" alt="XLAxiom pytest rich numerical assertion forensics terminal demo" width="100%" />
+
+**Lean 4.36.0 Axiom Verification (`Uniform.CardozoAbsorbing2026`, `0 sorry`)**:
+
+```bash
+cd lean && lake build Uniform.CardozoAbsorbing2026
+# #print axioms Uniform.CardozoAbsorbing2026.exists_uniform_equilibrium_absorbing_finite
+# => [propext, Classical.choice, Quot.sound]
+```
 
 </details>
 
