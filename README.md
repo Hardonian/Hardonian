@@ -7,7 +7,7 @@ Deterministic boundaries around probabilistic models: kernel tenant isolation (`
 - **[XLAxiom](https://github.com/Hardonian/XLAxiom) & [pjrt-xdna2-rs](https://github.com/Hardonian/pjrt-xdna2-rs):** [`XLAxiom v3.3.0`](https://github.com/Hardonian/XLAxiom/releases/tag/v3.3.0) ([PyPI `3.2.0`](https://pypi.org/project/xlaxiom/)) 0-ULP HLO/Shardy verifier + [`pjrt-xdna2-rs v0.2.0`](https://github.com/Hardonian/pjrt-xdna2-rs/releases/tag/v0.2.0) OpenXLA PJRT v0.56 plugin, StableHLO→MLIR-AIE compiler, `#![no_std]` XDNA 2 SRAM kernel.
 - **[ReadyLayer](https://github.com/Hardonian/ReadyLayer) & [TokenGoblin](https://github.com/Hardonian/TokenGoblin):** Out-of-band MCP capability gateway (single-use SHA-256 tokens) + `< 1 ms` Go LLM stream telemetry and quota circuit breakers.
 
-[![Focus: Applied AI & Platform Infrastructure](https://img.shields.io/badge/FOCUS-APPLIED_AI_%7C_PLATFORM_INFRA-0369a1?style=for-the-badge&labelColor=0f172a)](#flagship-systems) [![Isolation: Postgres RLS & eBPF](https://img.shields.io/badge/ISOLATION-POSTGRES_RLS_%7C_eBPF-047857?style=for-the-badge&labelColor=0f172a)](#architecture--failure-mitigations) [![Role: Solutions Architect at McGraw Hill](https://img.shields.io/badge/MCGRAW_HILL-SOLUTIONS_ARCHITECT-3730a3?style=for-the-badge&labelColor=0f172a)](#enterprise-delivery--contact) [![Profile CI workflow status](https://img.shields.io/github/actions/workflow/status/Hardonian/Hardonian/profile-ci.yml?branch=main&style=for-the-badge&label=PROFILE_CI&labelColor=0f172a&logo=githubactions&logoColor=white)](https://github.com/Hardonian/Hardonian/actions/workflows/profile-ci.yml) [![Connect with Scott Hardie on LinkedIn](https://img.shields.io/badge/LINKEDIN-SCOTTRMHARDIE-0A66C2?style=for-the-badge&labelColor=0f172a&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/scottrmhardie/)
+[![Focus: Applied AI & Platform Infrastructure](https://img.shields.io/badge/FOCUS-APPLIED_AI_%7C_PLATFORM_INFRA-0369a1?style=flat-square&labelColor=0f172a)](#flagship-systems) [![Isolation: Postgres RLS & eBPF](https://img.shields.io/badge/ISOLATION-POSTGRES_RLS_%7C_eBPF-047857?style=flat-square&labelColor=0f172a)](#architecture--failure-mitigations) [![Role: Solutions Architect at McGraw Hill](https://img.shields.io/badge/MCGRAW_HILL-SOLUTIONS_ARCHITECT-3730a3?style=flat-square&labelColor=0f172a)](#enterprise-delivery--contact) [![Profile CI workflow status](https://img.shields.io/github/actions/workflow/status/Hardonian/Hardonian/profile-ci.yml?branch=main&style=flat-square&label=PROFILE_CI&labelColor=0f172a&logo=githubactions&logoColor=white)](https://github.com/Hardonian/Hardonian/actions/workflows/profile-ci.yml) [![Connect with Scott Hardie on LinkedIn](https://img.shields.io/badge/LINKEDIN-SCOTTRMHARDIE-0A66C2?style=flat-square&labelColor=0f172a&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/scottrmhardie/)
 
 ---
 
@@ -63,6 +63,12 @@ _Public project metadata last verified **2026-12-21** · [source manifest](profi
 
 ## Architecture & Failure Mitigations
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hardonia-system-map.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/hardonia-system-map-light.svg" />
+  <img src="assets/hardonia-system-map.svg" alt="Hardonia Deterministic Boundary Stack" width="100%" />
+</picture>
+
 `Observe → Control → Execute → Prove → Reconcile`: models emit unprivileged intent; external gateways authorize scope; isolated kernels execute; formal specs and SHA-256 ledgers verify replay.
 
 | Failure Mode | Kernel / Protocol Mitigation | Monograph |
@@ -77,15 +83,7 @@ _Public project metadata last verified **2026-12-21** · [source manifest](profi
 | **Unproved game-theory bounds** | Exact `Fraction`/Sturm, `QF_NRA` SMT, Lean 4.36.0 `0 sorry` proofs ([Cardozo](https://arxiv.org/abs/2612.27766v1), [2612.01161v1](https://hexagonmath.org/2612.01161v1)) | [08 // Stochastic Games Record](https://github.com/Hardonian/UNIFORM/blob/main/docs/VERIFICATION_SOLAN_VIEILLE_2026-12-18.md) |
 
 <details>
-<summary><strong>System Topology &amp; Control-Plane Diagrams</strong></summary>
-
-<br />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hardonia-system-map.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/hardonia-system-map-light.svg" />
-  <img src="assets/hardonia-system-map.svg" alt="Hardonia Deterministic Boundary Stack" width="100%" />
-</picture>
+<summary><strong>Control-Plane Execution Diagram</strong></summary>
 
 <br />
 
@@ -101,7 +99,7 @@ _Public project metadata last verified **2026-12-21** · [source manifest](profi
 - **Roles:** Senior / Staff / Principal Applied AI, AI Platform, Distributed Systems, or Principal Architect — [Email](mailto:scottrmhardie@gmail.com?subject=Engineering%20or%20Architecture%20Role) · [Executive Brief](EXECUTIVE_BRIEF.md).
 - **Advisory:** AI control planes, Postgres `FORCE RLS` audits, inference FinOps — [Advisory Email](mailto:scottrmhardie@gmail.com?subject=Architecture%20Advisory%20or%20Due%20Diligence) · [Architecture Playbook](architecture-playbook/README.md).
 
-[![Read the Executive Brief](https://img.shields.io/badge/DOSSIER-EXECUTIVE_BRIEF-0369a1?style=for-the-badge&labelColor=0f172a)](EXECUTIVE_BRIEF.md) [![Explore the Architecture Playbook](https://img.shields.io/badge/PLAYBOOK-SYSTEM_ARCHITECTURE-047857?style=for-the-badge&labelColor=0f172a)](architecture-playbook/README.md) [![Connect with Scott Hardie on LinkedIn](https://img.shields.io/badge/LINKEDIN-SCOTT_HARDIE-0A66C2?style=for-the-badge&labelColor=0f172a&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/scottrmhardie/) [![Send an email to Scott Hardie](https://img.shields.io/badge/EMAIL-SCOTTRMHARDIE%40GMAIL.COM-4338ca?style=for-the-badge&labelColor=0f172a&logo=gmail&logoColor=white)](mailto:scottrmhardie@gmail.com?subject=Role%20or%20systems%20conversation)
+[![Read the Executive Brief](https://img.shields.io/badge/DOSSIER-EXECUTIVE_BRIEF-0369a1?style=flat-square&labelColor=0f172a)](EXECUTIVE_BRIEF.md) [![Explore the Architecture Playbook](https://img.shields.io/badge/PLAYBOOK-SYSTEM_ARCHITECTURE-047857?style=flat-square&labelColor=0f172a)](architecture-playbook/README.md) [![Connect with Scott Hardie on LinkedIn](https://img.shields.io/badge/LINKEDIN-SCOTT_HARDIE-0A66C2?style=flat-square&labelColor=0f172a&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/scottrmhardie/) [![Send an email to Scott Hardie](https://img.shields.io/badge/EMAIL-SCOTTRMHARDIE%40GMAIL.COM-4338ca?style=flat-square&labelColor=0f172a&logo=gmail&logoColor=white)](mailto:scottrmhardie@gmail.com?subject=Role%20or%20systems%20conversation)
 
 <details>
 <summary><strong>Working Stack, Local Multi-GPU / XDNA 2 Lab &amp; Profile Verification</strong></summary>
